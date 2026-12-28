@@ -1,7 +1,7 @@
 # Living Weapons
 
 30 guns with 11 attachments, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and nukes. For Minecraft Java and
-Bedrock. It works by itself, or next to [Living Seasons](https://github.com/RashestLynx/Living-Season) and
+Bedrock. It works by itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and
 [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod).
 
 **[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Spears](#spears) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
