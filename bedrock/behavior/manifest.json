@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Living Weapons",
+    "description": "Guns, spears, every metal, a laboratory with all 118 elements, and nukes. Works alone or next to Living Seasons. Needs the Living Weapons resources.",
+    "uuid": "22c333e1-0daa-4ffc-83ca-aae2e3065638",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "51984055-826c-4497-9169-a93f83ae91e8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "9ba1362b-921d-4447-a4ba-270007071f23",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f1b4cfdb-d312-41bf-8222-6225fb2dd253",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.8.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

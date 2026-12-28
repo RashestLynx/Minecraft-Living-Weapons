@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Living Weapons Resources",
+    "description": "Textures, models and sounds for Living Weapons.",
+    "uuid": "f1b4cfdb-d312-41bf-8222-6225fb2dd253",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "26fa35de-3ba5-497e-9319-6a76321c1a3d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "22c333e1-0daa-4ffc-83ca-aae2e3065638",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

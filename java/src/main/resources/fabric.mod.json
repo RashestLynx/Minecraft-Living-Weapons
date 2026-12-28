@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "living_weapons",
+  "version": "${version}",
+  "name": "Living Weapons",
+  "description": "Guns, spears, every metal there is, a laboratory with all 118 elements, and nukes. Works alone or next to Living Seasons.",
+  "authors": ["Living Seasons contributors"],
+  "license": "MIT",
+  "icon": "assets/living_weapons/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.livingweapons.LivingWeapons"],
+    "client": ["dev.livingweapons.client.LivingWeaponsClient"]
+  },
+  "mixins": ["living_weapons.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "breaks": {
+    "living_seasons": "<2.0.0"
+  }
+}
