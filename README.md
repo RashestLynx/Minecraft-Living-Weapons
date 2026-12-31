@@ -1,10 +1,10 @@
 # Living Weapons
 
-30 guns with 11 attachments, 12 hand weapons and launchers, bombs, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
+30 guns with 11 attachments, 16 hand weapons and launchers, bombs, traps, turrets, armor against bullets, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
 Bedrock. It works by itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and
 [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod).
 
-**[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Weapons](#weapons) · [Bombs and traps](#bombs-and-traps) · [Bags](#bags) · [Spears](#spears) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
+**[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Weapons](#weapons) · [Bombs and traps](#bombs-and-traps) · [Turrets and gear](#turrets-and-gear) · [Bags](#bags) · [Spears](#spears) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
 
 ![The 30 guns](docs/guns.png)
 
@@ -41,6 +41,12 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Flashlight on and off** | Right mouse button | The same |
 | **Throw, launch, press the Detonator** | Right mouse button | The same |
 | **Flamethrower, Compound Bow** | Hold the right mouse button | The same |
+| **Tactical Crossbow** | Hold the right mouse button to load it, press it again to shoot | The same |
+| **Riot Shield** | Hold the right mouse button | Hold Left Shift (sneak) |
+| **Parachute** | Jump while you fall. Sneak to let go | The same |
+| **Grappling Hook** | Right mouse button. Sneak to let go | The same |
+| **Turret: put rounds in, take them out** | Right-click it with rounds or an Ammo Box. Sneak and right-click with an empty hand | The same |
+| **Mortar: set how far, fire** | Right-click it with an empty hand, then with a bomb | The same |
 | **Backpack** | Right mouse button opens it | Right mouse button sets it down. Right-click it to open it, hit it to take it along |
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
@@ -151,8 +157,14 @@ Not every gun takes every attachment. The Gun Handbook says which ones fit.
 | Grenade Launcher | | Shoots Hand Grenades, which then go off where they hit |
 | Flamethrower | | Sets everything ahead on fire. One blaze powder lasts two seconds |
 | Chainsaw | 8 | Fells a whole tree. Sneak to cut only one log. It leaves alone what somebody built |
+| Tactical Crossbow | | Loads in half the time and shoots half as hard again as a crossbow. The Gunsmith Table puts a sight on it |
+| Taser | 1 | Whoever it hits falls down, twitches and can neither move nor hit for 4 seconds. Reaches 8 blocks. A battery lasts 10 shots |
+| Tranquilizer Gun | | Shoots Tranquilizer Darts. Mobs lie down and sleep for 30 seconds, or until something hurts them. Players get dizzy and slow |
+| Bola | | Ties the legs together: 8 seconds for mobs, 3 for players and big ones |
 
-The launchers, the flamethrower and the rockets are made at the Gunsmith Table and are in the **Gun Handbook**, the rest at a crafting table.
+![Traps, turrets and gear](docs/gear.png)
+
+The launchers, the flamethrower, the rockets, the taser, the turrets and other things out of metal are made at the Gunsmith Table and are in the **Gun Handbook**, the rest at a crafting table.
 
 ## Bombs and traps
 
@@ -168,8 +180,35 @@ The launchers, the flamethrower and the rockets are made at the Gunsmith Table a
 | Remote Bomb | Goes off when you press your Detonator. That sets off all of yours that are near |
 | Bear Trap | Snaps shut, hurts and holds for 6 seconds. Use it to set it again |
 | Barbed Wire | Slows and hurts who walks through |
+| Claymore | Goes off at whoever walks in front of it, up to 4 blocks away. Hurts only what is in front, breaks nothing |
+| C4 Door Charge | Sticks to a wall or a door. Use it, get away, and 4 seconds later there is a way through |
+| Mortar | Throws any of the bombs here in a high arc: 10 to 80 blocks far, 60 on Bedrock |
+| Deadfall | A rock falls on whoever takes the bait. Animals come to it by themselves |
+| Snare | Holds a mob for 15 seconds, a player for 4 |
+| Rabbit Snare | Holds rabbits, chickens and other small animals, and does them no harm |
+| Pit Cover | Dig a hole and cover it. It looks like ground, and falls in under whoever walks on it |
+| Stakes | Hurt whoever runs into them |
 
-The last two come from the Stone Age Mod.
+**Traps work on other players, too,** and on you. Sneak past them. Tamed animals and players in Creative are safe. A server that has turned
+off fights between players turns off tasers, darts and bolas between them, but not traps.
+
+Bear Trap, Barbed Wire, Deadfall, the snares, Pit Cover and Stakes come from the Stone Age Mod.
+
+## Turrets and gear
+
+| | What it does |
+|---|---|
+| Sniper Turret | Shoots monsters up to 48 blocks away. Heavy Rounds, 18 damage |
+| Machine Gun Turret | Shoots monsters up to 20 blocks away. Rifle Rounds, 5 damage, very fast |
+| Ammo Box | Holds 27 stacks of ammo. Guns and turrets load straight out of it |
+| Bulletproof Vest | Bullets do 60 % less |
+| Combat Helmet | Bullets do 20 % less |
+| Riot Shield | Stops blows, bullets and tasers from the front |
+| Night Vision Goggles | Come on by themselves in the dark. A battery lasts 15 minutes |
+| Grappling Hook | Pulls you up to 40 blocks to where it bites |
+| Parachute | Opens when you jump while you fall |
+
+Turrets leave players and peaceful animals alone.
 
 ## Bags
 
@@ -285,6 +324,8 @@ Both can be in one world. Nukes then leave its burned ground, which heals with t
 
 - Take an Arc Furnace or a machine down by hitting it three times. What is inside drops.
 - Hoppers do not work with them.
+- The things that are new in 1.2.0 were tested on Mojang's Bedrock server, which shows no picture. How they look has only been checked on Java so far.
+- The Riot Shield works while you sneak. The Ammo Box opens a menu: put everything in, or take one kind out.
 - The Battle Axe does not break shields, the Compound Bow takes no enchantments, and the Katana looks as long as any sword.
 
 ## Build it yourself

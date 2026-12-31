@@ -2,7 +2,14 @@
   "required": true,
   "package": "dev.livingweapons.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityMixin",
+    "CrossbowItemMixin"
+  ],
   "client": [
+    "client.LivingEntityRendererMixin",
+    "client.CameraMixin",
+    "client.GameRendererMixin",
     "client.PlayerScopeMixin",
     "client.AbstractClientPlayerMixin",
     "client.AvatarRendererMixin",

@@ -45,6 +45,7 @@ public class LivingWeapons implements ModInitializer {
 		ServerTickEvents.END_WORLD_TICK.register(level -> {
 			for (var player : level.players()) BeamBlock.follow(level, player);
 			Missile.tick(level);
+			Arms.tick(level);
 			Senses.tick(level);
 			Nukes.tick(level);
 			Radiation.tick(level);

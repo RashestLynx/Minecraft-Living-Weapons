@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rabbit_snare"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "pattern": [
+      "K K",
+      "TCT"
+    ],
+    "key": {
+      "K": {
+        "item": "minecraft:stick"
+      },
+      "T": {
+        "item": "minecraft:string"
+      },
+      "C": {
+        "item": "minecraft:carrot"
+      }
+    },
+    "result": {
+      "item": "ls:rabbit_snare",
+      "count": 1
+    }
+  }
+}

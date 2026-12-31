@@ -805,6 +805,78 @@
     },
     "ls_barbed_wire": {
       "textures": "textures/items/arms/barbed_wire"
+    },
+    "ls_tactical_crossbow": {
+      "textures": "textures/items/arms/tactical_crossbow"
+    },
+    "ls_taser": {
+      "textures": "textures/items/arms/taser"
+    },
+    "ls_tranquilizer_gun": {
+      "textures": "textures/items/arms/tranquilizer_gun"
+    },
+    "ls_bola": {
+      "textures": "textures/items/arms/bola"
+    },
+    "ls_mortar": {
+      "textures": "textures/items/arms/mortar"
+    },
+    "ls_claymore": {
+      "textures": "textures/items/arms/claymore"
+    },
+    "ls_c4_door_charge": {
+      "textures": "textures/items/arms/c4_door_charge"
+    },
+    "ls_deadfall": {
+      "textures": "textures/items/arms/deadfall"
+    },
+    "ls_snare": {
+      "textures": "textures/items/arms/snare"
+    },
+    "ls_rabbit_snare": {
+      "textures": "textures/items/arms/rabbit_snare"
+    },
+    "ls_pit_cover": {
+      "textures": "textures/items/arms/pit_cover"
+    },
+    "ls_stakes": {
+      "textures": "textures/items/arms/stakes"
+    },
+    "ls_bulletproof_vest": {
+      "textures": "textures/items/arms/bulletproof_vest"
+    },
+    "ls_combat_helmet": {
+      "textures": "textures/items/arms/combat_helmet"
+    },
+    "ls_riot_shield": {
+      "textures": "textures/items/arms/riot_shield"
+    },
+    "ls_night_vision_goggles": {
+      "textures": "textures/items/arms/night_vision_goggles"
+    },
+    "ls_sniper_turret": {
+      "textures": "textures/items/arms/sniper_turret"
+    },
+    "ls_machine_gun_turret": {
+      "textures": "textures/items/arms/machine_gun_turret"
+    },
+    "ls_grappling_hook": {
+      "textures": "textures/items/arms/grappling_hook"
+    },
+    "ls_parachute": {
+      "textures": "textures/items/arms/parachute"
+    },
+    "ls_ammo_box": {
+      "textures": "textures/items/arms/ammo_box"
+    },
+    "ls_tactical_crossbow_empty": {
+      "textures": "textures/items/arms/tactical_crossbow_empty"
+    },
+    "ls_tranquilizer_dart": {
+      "textures": "textures/items/arms/tranquilizer_dart"
+    },
+    "ls_grapple_claw": {
+      "textures": "textures/items/arms/grapple_claw"
     }
   }
 }

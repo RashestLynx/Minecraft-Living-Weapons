@@ -41,7 +41,7 @@ import java.util.*;
 /** Weapons hit as hard as they say, bombs go off when and how they should, and bags keep what is in them. */
 public class ArmsTest {
 	/** Tests run side by side, so each has its own. */
-	private static final class Claims {
+	static final class Claims {
 		final List<String> wrong = new ArrayList<>();
 
 		void check(boolean ok, String claim, Object seen) {
@@ -55,30 +55,40 @@ public class ArmsTest {
 		}
 	}
 
-	private static ItemStack give(ServerPlayer p, Item i, int n) {
+	static ItemStack give(ServerPlayer p, Item i, int n) {
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(i, n));
 		p.getCooldowns().removeCooldown(BuiltInRegistries.ITEM.getKey(i));
 		return p.getMainHandItem();
 	}
 
 	/** A stone floor far from the other tests, high up where nothing is in the way. */
-	private static BlockPos place(ServerLevel level, GameTestHelper h, int away) {
+	static BlockPos place(ServerLevel level, GameTestHelper h, int away) {
 		BlockPos at = h.absolutePos(BlockPos.ZERO).offset(-400, 0, away).atY(150);
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-9, -3, -9), at.offset(9, -1, 9))) level.setBlockAndUpdate(q, Blocks.STONE.defaultBlockState());
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-9, 0, -9), at.offset(9, 9, 9))) level.setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
 		return at;
 	}
 
+	/** Once and no more: the game may run a step twice when that step plans another one. */
+	static void later(GameTestHelper h, int ticks, Runnable run) {
+		boolean[] done = {false};
+		h.runAfterDelay(ticks, () -> {
+			if (done[0]) return;
+			done[0] = true;
+			run.run();
+		});
+	}
+
 	/** Wakes the land there first: whatever lives in land that is still loading cannot be found. */
-	private static void awake(GameTestHelper h, Runnable then, int... places) {
+	static void awake(GameTestHelper h, Runnable then, int... places) {
 		for (int away : places) {
 			BlockPos at = h.absolutePos(BlockPos.ZERO).offset(-400, 0, away);
 			for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) h.getLevel().setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, true);
 		}
-		h.runAfterDelay(80, then);
+		later(h, 80, then);
 	}
 
-	private static <T extends LivingEntity> T mob(ServerLevel level, EntityType<T> type, Vec3 at) {
+	static <T extends LivingEntity> T mob(ServerLevel level, EntityType<T> type, Vec3 at) {
 		T e = type.create(level, EntitySpawnReason.COMMAND);
 		e.snapTo(at.x, at.y, at.z, 0, 0);
 		if (e instanceof Mob m) m.setNoAi(true);
@@ -86,7 +96,7 @@ public class ArmsTest {
 		return e;
 	}
 
-	private static ServerPlayer player(ServerLevel level, BlockPos at, float yaw, float pitch) {
+	static ServerPlayer player(ServerLevel level, BlockPos at, float yaw, float pitch) {
 		ServerPlayer p = ChemistryTest.somebody(level);
 		p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, pitch);
 		p.setYHeadRot(yaw);
@@ -94,7 +104,7 @@ public class ArmsTest {
 	}
 
 	/** A bomb is ticked by hand, so that it does not matter whether its chunk is awake. */
-	private static int fly(ServerLevel level, Entity e, int most) {
+	static int fly(ServerLevel level, Entity e, int most) {
 		int n = 0;
 		while (!e.isRemoved() && n < most) {
 			e.tickCount++;
@@ -110,7 +120,7 @@ public class ArmsTest {
 		return b;
 	}
 
-	private static int holes(ServerLevel level, BlockPos at) {
+	static int holes(ServerLevel level, BlockPos at) {
 		int n = 0;
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-9, -3, -9), at.offset(9, -1, 9))) if (level.getBlockState(q).isAir()) n++;
 		return n;
@@ -120,7 +130,8 @@ public class ArmsTest {
 	public void allCanBeMade(GameTestHelper helper) {
 		Claims c = new Claims();
 		ServerLevel level = helper.getLevel();
-		Map<String, Integer> many = Map.ofEntries(Map.entry("throwing_knife", 4), Map.entry("rocket", 4), Map.entry("hand_grenade", 2), Map.entry("smoke_grenade", 2), Map.entry("flashbang", 2), Map.entry("land_mine", 2), Map.entry("dynamite", 2), Map.entry("barbed_wire", 4));
+		Map<String, Integer> many = Map.ofEntries(Map.entry("throwing_knife", 4), Map.entry("rocket", 4), Map.entry("hand_grenade", 2), Map.entry("smoke_grenade", 2), Map.entry("flashbang", 2), Map.entry("land_mine", 2), Map.entry("dynamite", 2), Map.entry("barbed_wire", 4),
+			Map.entry("tranquilizer_dart", 4), Map.entry("bola", 2), Map.entry("claymore", 2), Map.entry("c4_door_charge", 2), Map.entry("pit_cover", 4), Map.entry("stakes", 2));
 		Set<String> made = new HashSet<>();
 		for (var h : level.recipeAccess().getRecipes()) {
 			if (!h.id().identifier().getNamespace().equals(LivingWeapons.ID) || !Arms.ITEMS.containsKey(h.id().identifier().getPath())) continue;
@@ -143,7 +154,7 @@ public class ArmsTest {
 			if (hits != 1 || out.getCount() != many.getOrDefault(name, 1) || out.getItem() != Arms.ITEMS.get(name)) c.check(false, name + " is made", hits + " " + out);
 			made.add(name);
 		}
-		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 32, "all 32 can be made, each in one way only", made.size());
+		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 54, "all 54 can be made, each in one way only", made.size());
 		c.done(helper);
 	}
 
@@ -528,7 +539,7 @@ public class ArmsTest {
 		BlockPos at = h.absolutePos(BlockPos.ZERO).offset(-3000, 0, 3000).atY(-61), rim = at.offset(18, 0, 0), beyond = at.offset(60, 0, 0);
 		c.check(!level.hasChunkAt(at), "the land there is asleep", at);
 		Nukes.detonate(level, at, 24);
-		h.runAfterDelay(500, () -> {
+		later(h, 500, () -> {
 			for (BlockPos p : List.of(at, rim, beyond)) level.getChunkAt(p);
 			int middle = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, at.getX(), at.getZ()), edge = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, rim.getX(), rim.getZ()), land = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, beyond.getX(), beyond.getZ());
 			c.check(middle < land && edge < land, "and there is a crater", middle + ", " + edge + ", around it " + land);

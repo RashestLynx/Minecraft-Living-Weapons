@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "K K",
+    "TCT"
+  ],
+  "key": {
+    "K": "minecraft:stick",
+    "T": "minecraft:string",
+    "C": "minecraft:carrot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rabbit_snare"
+  }
+}

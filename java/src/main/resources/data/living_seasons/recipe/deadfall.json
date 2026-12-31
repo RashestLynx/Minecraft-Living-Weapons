@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "K  ",
+    "A K"
+  ],
+  "key": {
+    "C": "minecraft:cobblestone",
+    "K": "minecraft:stick",
+    "A": "minecraft:apple"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:deadfall"
+  }
+}

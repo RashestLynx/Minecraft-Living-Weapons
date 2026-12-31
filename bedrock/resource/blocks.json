@@ -264,5 +264,35 @@
   },
   "ls:barbed_wire": {
     "sound": "chain"
+  },
+  "ls:mortar": {
+    "sound": "iron"
+  },
+  "ls:claymore": {
+    "sound": "iron"
+  },
+  "ls:c4_door_charge": {
+    "sound": "cloth"
+  },
+  "ls:deadfall": {
+    "sound": "stone"
+  },
+  "ls:snare": {
+    "sound": "wood"
+  },
+  "ls:rabbit_snare": {
+    "sound": "wood"
+  },
+  "ls:pit_cover": {
+    "sound": "grass"
+  },
+  "ls:stakes": {
+    "sound": "wood"
+  },
+  "ls:sniper_turret": {
+    "sound": "iron"
+  },
+  "ls:machine_gun_turret": {
+    "sound": "iron"
   }
 }

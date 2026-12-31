@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:pit_cover_oak"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:oak_leaves"
+      }
+    ],
+    "pattern": [
+      "LLL",
+      "KKK"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:oak_leaves"
+      },
+      "K": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:pit_cover",
+      "count": 4
+    }
+  }
+}

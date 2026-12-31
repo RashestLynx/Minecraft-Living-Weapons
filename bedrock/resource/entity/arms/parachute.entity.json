@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:parachute",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/arms/parachute"
+      },
+      "geometry": {
+        "default": "geometry.ls.parachute"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "open": "animation.ls.arms.parachute"
+      },
+      "scripts": {
+        "animate": [
+          "open"
+        ]
+      }
+    }
+  }
+}

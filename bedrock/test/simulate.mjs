@@ -10,7 +10,7 @@ const dir = mkdtempSync(join(tmpdir(), "lw-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
 cpSync(join(pack, "scripts"), join(dir, "scripts"), { recursive: true });
 writeFileSync(join(dir, "package.json"), '{"type":"module"}');
-for (const [name, what] of [["server", "world, system, ItemStack, BlockTypes, BlockVolume, MolangVariableMap, EquipmentSlot, EntityDamageCause, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, Player, StructureSaveMode"], ["server-ui", "ActionFormData"]]) {
+for (const [name, what] of [["server", "world, system, ItemStack, BlockTypes, BlockVolume, MolangVariableMap, EquipmentSlot, EntityDamageCause, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, Player, StructureSaveMode, InputPermissionCategory"], ["server-ui", "ActionFormData"]]) {
   const d = join(dir, "node_modules/@minecraft", name);
   mkdirSync(d, { recursive: true });
   writeFileSync(join(d, "package.json"), '{"type":"module","exports":"./index.js"}');
@@ -114,7 +114,7 @@ const system = { currentTick: 0, beforeEvents: signals(), run: (f) => system.run
 let answers = [];
 class ActionFormData { constructor() { this.b = []; } title() { return this; } body() { return this; } button(t) { this.b.push(t); return this; } async show() { const a = answers.shift(); return { selection: a === undefined ? undefined : typeof a === "number" ? a : this.b.findIndex((t) => t.includes(a)) }; } }
 const names = new Proxy({}, { get: (t, k) => k });
-globalThis.mc = { world, system, ItemStack, Player, ActionFormData, BlockTypes: { get: () => undefined }, BlockVolume: class { constructor(from, to) { Object.assign(this, { from, to }); } }, MolangVariableMap: class { setVector3() {} setFloat() {} }, EquipmentSlot: names, EntityDamageCause: names, CommandPermissionLevel: names, CustomCommandParamType: names, CustomCommandStatus: names, StructureSaveMode: names };
+globalThis.mc = { world, system, ItemStack, Player, ActionFormData, BlockTypes: { get: () => undefined }, BlockVolume: class { constructor(from, to) { Object.assign(this, { from, to }); } }, MolangVariableMap: class { setVector3() {} setFloat() {} }, EquipmentSlot: names, EntityDamageCause: names, CommandPermissionLevel: names, CustomCommandParamType: names, CustomCommandStatus: names, StructureSaveMode: names, InputPermissionCategory: names };
 let failed = 0;
 console.warn = (m) => { failed++; console.log("WARN " + m); };
 const ok = (yes, claim, seen = "") => { if (!yes) failed++; console.log(`${yes ? "ok  " : "FAIL"} ${claim}  (${typeof seen === "string" ? seen : JSON.stringify(seen)})`); };

@@ -1,2 +1,8 @@
-// Stands in for the windows a simulated player cannot click: always takes the first button.
-export class ActionFormData { title() { return this; } body() { return this; } button() { return this; } show() { return Promise.resolve({ canceled: false, selection: 0 }); } }
+// Stands in for the windows a simulated player cannot click: takes the first button, but never takes an attachment off again.
+export class ActionFormData {
+  first;
+  title() { return this; }
+  body() { return this; }
+  button(text) { this.first ??= text; return this; }
+  show() { return Promise.resolve(String(this.first).startsWith("Take off") ? { canceled: true } : { canceled: false, selection: 0 }); }
+}

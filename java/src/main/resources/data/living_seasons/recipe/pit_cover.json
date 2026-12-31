@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "KKK"
+  ],
+  "key": {
+    "L": "#minecraft:leaves",
+    "K": "minecraft:stick"
+  },
+  "result": {
+    "count": 4,
+    "id": "living_seasons:pit_cover"
+  }
+}

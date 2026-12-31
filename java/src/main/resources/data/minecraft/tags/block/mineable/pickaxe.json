@@ -84,6 +84,16 @@
     "living_seasons:neutron_bomb",
     "living_seasons:giant_nuke",
     "living_seasons:bear_trap",
-    "living_seasons:barbed_wire"
+    "living_seasons:barbed_wire",
+    "living_seasons:mortar",
+    "living_seasons:claymore",
+    "living_seasons:c4_door_charge",
+    "living_seasons:deadfall",
+    "living_seasons:snare",
+    "living_seasons:rabbit_snare",
+    "living_seasons:pit_cover",
+    "living_seasons:stakes",
+    "living_seasons:sniper_turret",
+    "living_seasons:machine_gun_turret"
   ]
 }

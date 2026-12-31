@@ -1,31 +1,47 @@
 import { world, system, EntityDamageCause, ItemStack } from "@minecraft/server";
 import { later } from "../later.js";
-import { pose } from "../guns/main.js";
+import { pose, letGo as gunLetGo } from "../guns/main.js";
 import * as W from "../land.js";
 import * as Bombs from "./bombs.js";
 import * as Bags from "./bags.js";
 import * as Missile from "./missile.js";
 import * as Traps from "./traps.js";
+import * as Snares from "./snares.js";
+import * as Turret from "./turret.js";
+import * as Tools from "./tools.js";
+import * as Down from "./down.js";
+import * as Gear from "./gear.js";
 import { add, free, hand, pay, say, take, wear } from "./hands.js";
 
 /** Everything that is not a gun: what is swung, thrown, launched, laid or carried. */
-const ARMS = ["ls:rocket_launcher", "ls:grenade_launcher", "ls:flamethrower", "ls:chainsaw"];
+const ARMS = { "ls:rocket_launcher": true, "ls:grenade_launcher": true, "ls:flamethrower": true, "ls:chainsaw": true, "ls:tactical_crossbow_full": true, "ls:tranquilizer_gun": true, "ls:taser": false };
 /** By player: until when they have to wait with what, since when they hold something on, and how their arms are. */
 const hands = new Map();
 const of = (p) => hands.get(p.id) ?? hands.set(p.id, { next: {} }).get(p.id);
 
 export function register(blocks) {
   Traps.register(blocks);
+  Snares.register(blocks);
+  Turret.register(blocks);
 }
 
 export function start() {
   Bombs.start();
+  Tools.start();
+  Gear.start();
+  Down.start();
+  Down.onFall((p) => {
+    letGo(p);
+    gunLetGo(p);
+  });
 }
 
 export function used(p, item) {
   const id = item?.typeId, h = of(p), now = system.currentTick;
-  if (Bags.used(p, item)) return;
+  if (Down.is(p) || Bags.used(p, item)) return;
+  Tools.used(p, item);
   if (Bombs.isThrown(id)) {
+    if (Snares.busy(p)) return;
     if (now < (h.next[id] ?? 0)) return;
     h.next[id] = now + 8;
     Bombs.toss(p, id);
@@ -56,11 +72,14 @@ export function used(p, item) {
 }
 
 export function held(p, item) {
+  if (Down.is(p)) return;
+  Tools.held(p, item);
   if (item?.typeId !== "ls:flamethrower" && item?.typeId !== "ls:compound_bow") return;
   Object.assign(of(p), { on: item.typeId, since: system.currentTick });
 }
 
 export function letGo(p) {
+  Tools.letGo(p);
   const h = hands.get(p?.id);
   if (!h?.on) return;
   const id = h.on, long = system.currentTick - h.since;
@@ -117,12 +136,16 @@ export function tick() {
   for (const p of world.getPlayers()) {
     const id = hand(p)?.typeId, h = of(p);
     if (h.on === "ls:flamethrower") spray(p, h);
-    if (ARMS.includes(id)) {
-      if (h.arms?.type !== id) h.arms = { type: id, kind: { two: true }, has: {} };
+    if (id in ARMS) {
+      if (h.arms?.type !== id) h.arms = { type: id, kind: { two: ARMS[id] }, has: {} };
       pose(p, h.arms);
     } else delete h.arms;
   }
   Bombs.tick();
+  Down.tick();
+  Tools.tick();
+  Gear.tick();
+  Turret.tick();
   Missile.tick();
   Bags.tick();
 }
@@ -178,5 +201,9 @@ export function broken(p, block, was, tool) {
   if (n) later(1, () => p.isValid && hand(p)?.typeId === "ls:chainsaw" && wear(p, n));
 }
 
-export const placed = Traps.placed;
+export function placed(p, block) {
+  Traps.placed(p, block);
+  Turret.placed(p, block);
+}
 export const blownUp = Traps.blownUp;
+export const isDown = Down.is;

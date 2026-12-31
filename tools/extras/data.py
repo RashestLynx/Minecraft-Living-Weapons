@@ -73,3 +73,72 @@ SHAPES['bear_trap_sprung'] = [B(1, 0, 7.2, 15, .5, 8.8, 'c_dark'), B(5.5, 0, 5.5
     B(14, .5, 8.2, 15, 8, 9.2, 'c_dark'), B(1, 7.6, 6.8, 15, 8.6, 7.8, 'c_dark'), B(1, 7.6, 8.2, 15, 8.6, 9.2, 'c_dark')] + _teeth(7.6, 6, 1.6) + _teeth(8.2, 8.6, 1.2)
 
 BOMBS_ = {'rocket', 'detonator', 'hand_grenade', 'smoke_grenade', 'flashbang', 'nuclear_missile'}
+
+# ------------------------------------------------------------------ 1.2.0
+NAMES.update(tactical_crossbow='Tactical Crossbow', taser='Taser', tranquilizer_gun='Tranquilizer Gun', tranquilizer_dart='Tranquilizer Dart', bola='Bola',
+    bulletproof_vest='Bulletproof Vest', combat_helmet='Combat Helmet', riot_shield='Riot Shield', night_vision_goggles='Night Vision Goggles', grappling_hook='Grappling Hook', parachute='Parachute', ammo_box='Ammo Box')
+BLOCK_NAMES.update(mortar='Mortar', claymore='Claymore', c4_door_charge='C4 Door Charge', deadfall='Deadfall', snare='Snare', rabbit_snare='Rabbit Snare', pit_cover='Pit Cover', stakes='Stakes', sniper_turret='Sniper Turret', machine_gun_turret='Machine Gun Turret')
+TIPS.update(tactical_crossbow='Loads faster and shoots harder. Takes a scope', taser='Drops whoever it hits to the ground. Runs on a Battery', tranquilizer_gun='Puts one to sleep. Needs Tranquilizer Darts', tranquilizer_dart='For the Tranquilizer Gun', bola='Tangles the legs. Pick it up again',
+    bulletproof_vest='Stops most of a bullet', combat_helmet='Stops some of a bullet. Best with the vest', riot_shield='Hold it up to stop what comes from the front', night_vision_goggles='See in the dark. Runs on a Battery', grappling_hook='Pulls you to where it hits. Sneak to let go',
+    parachute='Carry it and jump while you fall. Sneak to let go', ammo_box='Holds a lot. Guns reload straight from it',
+    mortar='Use it to set how far. Use it with a bomb to fire', claymore='Blasts what walks in front of it', c4_door_charge='Put it on a door or wall and use it. 4 seconds', deadfall='Drops a rock on whoever takes the bait. Use it to set it again', snare='Catches a leg and holds it. Use it to set it again',
+    rabbit_snare='Catches rabbits and other small animals. Use it to set it again', pit_cover='Hides a hole. Falls in when stepped on', stakes='Hurts whoever runs into them', sniper_turret='Shoots monsters from far away. Fill it with Heavy Rounds', machine_gun_turret='Shoots monsters nearby, fast. Fill it with Rifle Rounds')
+STK, C = mc('stick'), mc('cobblestone')
+SHAPED.update(
+    tactical_crossbow=(['DTD', ' r ', ' k '], dict(D=D, T=STR, r=ls('receiver'), k=ls('stock')), 1, 'gunsmith'),
+    taser=(['CPP', 'CBt', '  g'], dict(C=mc('copper_ingot'), P=ls('plastic'), B=ls('battery'), t=ls('trigger_group'), g=ls('grip')), 1, 'gunsmith'),
+    tranquilizer_gun=(['lrk', ' tF'], dict(l=ls('long_barrel'), r=ls('receiver'), k=ls('stock'), t=ls('trigger_group'), F=ls('gas_tank')), 1, 'gunsmith'),
+    tranquilizer_dart=(['F', 'M', 'N'], dict(F=mc('feather'), M=ls('medicine'), N=mc('iron_nugget')), 4, 'table'),
+    bola=(['C C', ' T ', ' C '], dict(C=C, T=STR), 2, 'table'),
+    mortar=(['  h', ' h ', 'SSS'], dict(h=ls('heavy_barrel'), S=S), 1, 'gunsmith'),
+    claymore=(['SSS', 'GGG', 'S S'], dict(S=S, G=G), 2, 'table'),
+    c4_door_charge=(['GCG', 'PRP'], dict(G=G, C=mc('clock'), P=mc('clay_ball'), R=mc('redstone')), 2, 'table'),
+    deadfall=(['CCC', 'K  ', 'A K'], dict(C=C, K=STK, A=mc('apple')), 1, 'table'),
+    snare=(['KK', 'KT', 'KT'], dict(K=STK, T=STR), 1, 'table'),
+    rabbit_snare=(['K K', 'TCT'], dict(K=STK, T=STR, C=mc('carrot')), 1, 'table'),
+    pit_cover=(['LLL', 'KKK'], dict(L='#minecraft:leaves', K=STK), 4, 'table'),
+    stakes=(['KKK', 'TPT'], dict(K=STK, T=STR, P='#minecraft:logs'), 2, 'table'),
+    bulletproof_vest=(['W W', 'SSS', 'WSW'], dict(W='#minecraft:wool', S=S), 1, 'table'),
+    combat_helmet=(['SSS', 'SLS'], dict(S=S, L=L), 1, 'table'),
+    riot_shield=(['SVS', 'SVS', 'SLS'], dict(S=S, V=mc('glass_pane'), L=L), 1, 'table'),
+    night_vision_goggles=(['LBL', 'VSV'], dict(L=L, B=ls('battery'), V=mc('glass'), S=S), 1, 'table'),
+    sniper_turret=(['s  ', 'lrB', 'S S'], dict(s=ls('scope'), l=ls('long_barrel'), r=ls('receiver'), B=ls('battery'), S=S), 1, 'gunsmith'),
+    machine_gun_turret=(['hrB', 'SSS', 'S S'], dict(h=ls('heavy_barrel'), r=ls('receiver'), B=ls('battery'), S=S), 1, 'gunsmith'),
+    grappling_hook=([' SS', ' TS', 'T  '], dict(S=S, T=STR), 1, 'table'),
+    parachute=(['WWW', 'T T', ' L '], dict(W='#minecraft:wool', T=STR, L=L), 1, 'table'),
+    ammo_box=(['SCS', 'SSS'], dict(S=S, C=mc('chest')), 1, 'table'))
+
+
+def R(b, axis, angle, *at):
+    """A box that leans, by the rule of the right hand, around a point."""
+    return (*b, (axis, angle, at))
+
+
+SHAPES.update(
+    mortar=[B(3, 0, 9, 13, 1, 16, 'c_steel'), B(5, 1, 11, 11, 2, 15, 'c_dark'), R(B(6, 1, 11, 10, 19, 15, 'x_olive'), 'x', -22.5, 8, 1, 13), R(B(5.7, 10, 10.7, 10.3, 11.5, 15.3, 'c_dark'), 'x', -22.5, 8, 1, 13), R(B(5.7, 18, 10.7, 10.3, 19.5, 15.3, 'c_dark'), 'x', -22.5, 8, 1, 13), R(B(6.8, 19.5, 11.8, 9.2, 19.6, 14.2, 'x_black'), 'x', -22.5, 8, 1, 13),
+        R(B(3, 0, 4, 4, 13, 5, 'c_steel'), 'z', -22.5, 3.5, 0, 4.5), R(B(12, 0, 4, 13, 13, 5, 'c_steel'), 'z', 22.5, 12.5, 0, 4.5), B(2.4, 0, 3.4, 4.6, .6, 5.6, 'c_dark'), B(11.4, 0, 3.4, 13.6, .6, 5.6, 'c_dark')],
+    claymore=[B(5, 3, 6.4, 11, 11, 8, 'x_olive'), R(B(1, 3, 6.4, 5, 11, 8, 'x_olive'), 'y', 22.5, 5, 3, 6.4), R(B(11, 3, 6.4, 15, 11, 8, 'x_olive'), 'y', -22.5, 11, 3, 6.4), B(5.5, 8.4, 6.2, 10.5, 9.2, 6.4, 'c_yellow'), B(6.5, 6.6, 6.2, 9.5, 7.2, 6.4, 'c_yellow'),
+        R(B(4, 0, 6.6, 4.6, 4, 7.2, 'c_steel'), 'x', 22.5, 4, 4, 7), R(B(4, 0, 7.4, 4.6, 4, 8, 'c_steel'), 'x', -22.5, 4, 4, 7.6), R(B(11.4, 0, 6.6, 12, 4, 7.2, 'c_steel'), 'x', 22.5, 12, 4, 7), R(B(11.4, 0, 7.4, 12, 4, 8, 'c_steel'), 'x', -22.5, 12, 4, 7.6),
+        B(7.2, 11, 6.6, 8.8, 12.2, 7.8, 'c_dark'), B(5.4, 11, 6.8, 6.2, 12.6, 7.6, 'c_steel'), B(9.8, 11, 6.8, 10.6, 12.6, 7.6, 'c_steel'), B(10, 12.3, 7, 14, 12.6, 7.3, 'c_red')],
+    c4_door_charge=[B(3, 4, 13, 13, 12, 16, 'x_putty'), B(4, 3.7, 12.8, 5.5, 12.3, 16, 'c_dark'), B(10.5, 3.7, 12.8, 12, 12.3, 16, 'c_dark'), B(5.8, 5.6, 12, 10.2, 10.4, 13, 'c_steel'), B(6.2, 7.4, 11.8, 9.8, 9.8, 12, 'x_black'), B(6.6, 8, 11.6, 9.4, 9.2, 11.8, 'c_red'), B(6.4, 6, 11.7, 7.2, 6.8, 12, 'c_green'), B(8.6, 6, 11.7, 9.4, 6.8, 12, 'c_red'),
+        B(6.6, 10.4, 12.4, 7, 12.6, 12.8, 'c_red'), B(9, 10.4, 12.4, 9.4, 12.6, 12.8, 'c_blue'), B(4.5, 12.3, 13.4, 7, 12.7, 13.8, 'c_red'), B(9, 12.3, 13.4, 11.5, 12.7, 13.8, 'c_blue')],
+    deadfall=[R(B(1, 1, 1, 15, 5.5, 15, 'x_rock'), 'x', 22.5, 8, 1, 15), R(B(2.5, 5.5, 3, 13, 6.5, 13, 'x_rock'), 'x', 22.5, 8, 1, 15), B(7.4, 0, 2.6, 8.6, 6.4, 3.8, 'x_wood'), B(3, .6, 5, 13, 1.2, 5.8, 'x_wood'), B(7.6, .4, 3.8, 8.4, 1, 9, 'x_wood'), B(6.8, .4, 8, 9.2, 2.8, 10.4, 'c_red')],
+    deadfall_down=[B(1, 0, 1, 15, 4.5, 15, 'x_rock'), B(2.5, 4.5, 3, 13, 5.5, 13, 'x_rock'), B(3, 0, 0, 10, .8, .8, 'x_wood')],
+    snare=[B(1, 0, 7, 2.6, 15, 8.6, 'x_wood'), R(B(1.4, 14.2, 7.2, 9, 15.4, 8.4, 'x_wood'), 'z', -22.5, 2, 15, 8), B(8, 1, 7.5, 8.5, 12.2, 8, 'x_rope'), B(3.5, 0, 3.5, 13.5, .7, 4.2, 'x_rope'), B(3.5, 0, 12.3, 13.5, .7, 13, 'x_rope'), B(3.5, 0, 4.2, 4.2, .7, 12.3, 'x_rope'), B(12.8, 0, 4.2, 13.5, .7, 12.3, 'x_rope'), B(8, .2, 7.5, 12.8, .7, 8, 'x_rope'), B(.6, 0, 6.6, 3, 1, 9, 'x_bark')],
+    snare_sprung=[B(1, 0, 7, 2.6, 16, 8.6, 'x_wood'), B(1.4, 15, 7.2, 9, 16.2, 8.4, 'x_wood'), B(8, 7, 7.5, 8.5, 15, 8, 'x_rope'), B(6.6, 3.4, 7.4, 7.2, 7, 8.1, 'x_rope'), B(9.3, 3.4, 7.4, 9.9, 7, 8.1, 'x_rope'), B(6.6, 6.6, 7.4, 9.9, 7.2, 8.1, 'x_rope'), B(6.6, 2.8, 7.4, 9.9, 3.4, 8.1, 'x_rope'), B(.6, 0, 6.6, 3, 1, 9, 'x_bark')],
+    rabbit_snare=[B(1.5, 0, 7.3, 2.9, 11, 8.7, 'x_wood'), B(13.1, 0, 7.3, 14.5, 11, 8.7, 'x_wood'), B(2.9, 9.4, 7.8, 13.1, 9.9, 8.3, 'x_rope'), B(5.5, 8.6, 7.7, 10.5, 9.2, 8.4, 'x_rope'), B(5.5, 2.2, 7.7, 10.5, 2.8, 8.4, 'x_rope'), B(4.9, 2.8, 7.7, 5.5, 8.6, 8.4, 'x_rope'), B(10.5, 2.8, 7.7, 11.1, 8.6, 8.4, 'x_rope'), B(7.3, 0, 8.6, 8.7, 1.4, 12, 'x_carrot'), B(7.6, .3, 12, 8.4, 1.1, 13.6, 'x_leaf')],
+    rabbit_snare_sprung=[B(1.5, 0, 7.3, 2.9, 11, 8.7, 'x_wood'), B(13.1, 0, 7.3, 14.5, 11, 8.7, 'x_wood'), B(2.9, 9.4, 7.8, 13.1, 9.9, 8.3, 'x_rope'), B(7.7, 5.6, 7.8, 8.3, 9.4, 8.3, 'x_rope'), B(6.6, 5, 7.7, 9.4, 5.6, 8.4, 'x_rope'), B(6.6, 3, 7.7, 9.4, 3.6, 8.4, 'x_rope'), B(6.6, 3.6, 7.7, 7.2, 5, 8.4, 'x_rope'), B(8.8, 3.6, 7.7, 9.4, 5, 8.4, 'x_rope')],
+    pit_cover=[B(0, 15, 0, 16, 16, 16, 'x_leaf')] + [B(x, 14, 0, x + 1.2, 15, 16, 'x_wood') for x in (1.5, 7.4, 13.3)] + [B(0, 13, z, 16, 14, z + 1.2, 'x_wood') for z in (1.5, 7.4, 13.3)],
+    stakes=[B(0, 0, 9, 16, 3.4, 12.4, 'x_bark')] + [R(b, 'x', -45 if i < 0 else -22.5, 8, 1, 11) for i, x in enumerate((1.2, 6.8, 12.4)) for b in (B(x, 0, 9.8, x + 2.2, 14, 12, 'x_wood'), B(x + .4, 14, 10.2, x + 1.8, 16, 11.6, 'x_wood'), B(x + .8, 16, 10.6, x + 1.4, 17.6, 11.2, 'x_wood'))] + [B(x, -.0, 8.8, x + 1, 3.6, 12.6, 'x_rope') for x in (4.2, 10.8)])
+_legs = [B(7, 5, 7, 9, 10, 9, 'c_steel'), B(5.4, 6, 5.4, 10.6, 7.4, 10.6, 'c_dark'), R(B(7.3, 0, 1, 8.7, 8, 2.4, 'c_steel'), 'x', 22.5, 8, 0, 1.7), R(B(7.3, 0, 13.6, 8.7, 8, 15, 'c_steel'), 'x', -22.5, 8, 0, 14.3),
+    R(B(1, 0, 7.3, 2.4, 8, 8.7, 'c_steel'), 'z', -22.5, 1.7, 0, 8), R(B(13.6, 0, 7.3, 15, 8, 8.7, 'c_steel'), 'z', 22.5, 14.3, 0, 8), B(6.8, 0, .6, 9.2, .6, 3, 'c_dark'), B(6.8, 0, 13, 9.2, .6, 15.4, 'c_dark'), B(.6, 0, 6.8, 3, .6, 9.2, 'c_dark'), B(13, 0, 6.8, 15.4, .6, 9.2, 'c_dark')]
+SHAPES['sniper_turret'] = SHAPES['machine_gun_turret'] = _legs
+# These turn around the middle, 12 high.
+SHAPES['sniper_turret_head'] = [B(5, 10, 4, 11, 14.4, 13, 'x_olive'), B(4.8, 10.8, 6, 11.2, 12, 9, 'c_dark'), B(7.4, 11.5, -9, 8.6, 12.7, 4, 'c_dark'), B(6.8, 10.9, 2, 9.2, 13.3, 4, 'c_steel'), B(7, 11.1, -12, 9, 13.1, -9, 'c_steel'), B(7, 15.4, 2.6, 9, 17.4, 11, 'c_dark'), B(6.7, 15.1, 1, 9.3, 17.7, 2.6, 'c_dark'), B(7.1, 15.5, .8, 8.9, 17.3, 1, 'c_red'),
+    B(7.5, 14.4, 4, 8.5, 15.4, 5, 'c_steel'), B(7.5, 14.4, 9, 8.5, 15.4, 10, 'c_steel'), B(11, 10.4, 6, 13, 13.6, 11, 'c_dark')]
+SHAPES['machine_gun_turret_head'] = [B(5, 10, 4, 11, 15, 13, 'c_steel'), B(5.4, 11.4, -5, 7.2, 13.2, 4, 'c_dark'), B(8.8, 11.4, -5, 10.6, 13.2, 4, 'c_dark'), B(5.8, 11.8, -7, 6.8, 12.8, -5, 'c_steel'), B(9.2, 11.8, -7, 10.2, 12.8, -5, 'c_steel'), B(3, 9.4, 2.4, 13, 17, 3.4, 'x_olive'), B(7, 14, 1.8, 9, 16, 2.4, 'c_red'), B(11, 8, 5, 15, 13, 11, 'x_olive'), B(10.4, 13, 6.4, 13.4, 13.7, 9.6, 'c_yellow'),
+    B(5, 15, 6, 11, 15.8, 11, 'c_dark')]
+# Held up in front of one. Its middle is in the hand.
+SHIELD = [B(-5, -11, 1.2, 5, 12, 1.7, 'x_clear'), R(B(5, -11, 1.2, 8, 12, 1.7, 'x_clear'), 'y', 22.5, 5, 0, 1.4), R(B(-8, -11, 1.2, -5, 12, 1.7, 'x_clear'), 'y', -22.5, -5, 0, 1.4), B(-5.2, 12, 1, 5.2, 13, 1.9, 'x_black'), B(-5.2, -12, 1, 5.2, -11, 1.9, 'x_black'),
+    R(B(5, 12, 1, 8.6, 13, 1.9, 'x_black'), 'y', 22.5, 5, 0, 1.4), R(B(5, -12, 1, 8.6, -11, 1.9, 'x_black'), 'y', 22.5, 5, 0, 1.4), R(B(-8.6, 12, 1, -5, 13, 1.9, 'x_black'), 'y', -22.5, -5, 0, 1.4), R(B(-8.6, -12, 1, -5, -11, 1.9, 'x_black'), 'y', -22.5, -5, 0, 1.4),
+    R(B(8, -11, 1, 8.6, 12, 1.9, 'x_black'), 'y', 22.5, 5, 0, 1.4), R(B(-8.6, -11, 1, -8, 12, 1.9, 'x_black'), 'y', -22.5, -5, 0, 1.4), B(-5, 3, 1.1, 5, 6.5, 1.9, 'x_black'), B(-3.6, 4.2, 1.9, 3.6, 5.2, 2, 'c_white'), B(-3, -4, .6, 3, 2.6, 1.2, 'x_black'), B(-1, -3, -4, 1, 2, -3, 'x_black'), B(-1, 1.6, -4, 1, 2.6, 1, 'x_black'), B(-1, -4, -4, 1, -3, 1, 'x_black')]

@@ -5,12 +5,14 @@
   "name": "Living Weapons tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["dev.livingweapons.test.ClickTest"],
+    "fabric-client-gametest": ["dev.livingweapons.test.GearClickTest",
+      "dev.livingweapons.test.ClickTest"],
     "fabric-gametest": [
       "dev.livingweapons.test.MetalsTest",
       "dev.livingweapons.test.GunsTest",
       "dev.livingweapons.test.ChemistryTest",
-      "dev.livingweapons.test.ArmsTest"
+      "dev.livingweapons.test.ArmsTest",
+      "dev.livingweapons.test.GearTest"
     ]
   },
   "depends": { "living_weapons": "*" }

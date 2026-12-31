@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:stakes"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "pattern": [
+      "KKK",
+      "TPT"
+    ],
+    "key": {
+      "K": {
+        "item": "minecraft:stick"
+      },
+      "T": {
+        "item": "minecraft:string"
+      },
+      "P": {
+        "tag": "minecraft:logs"
+      }
+    },
+    "result": {
+      "item": "ls:stakes",
+      "count": 2
+    }
+  }
+}

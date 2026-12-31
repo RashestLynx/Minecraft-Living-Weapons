@@ -45,6 +45,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Arms.used(source, itemStack);
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
+  if (Arms.isDown(source)) return;
   Guns.held(source, itemStack);
   Arms.held(source, itemStack);
 });

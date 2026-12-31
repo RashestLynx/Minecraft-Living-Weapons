@@ -128,20 +128,26 @@ def says(rows, key):
     return '\n'.join(f"{('Top', 'Middle', 'Bottom')[i]}: {', '.join(word(c) for c in r)}" for i, r in enumerate(rows))
 
 
-if __name__ == '__main__':
+def slanted(im):
+    """A long thing, slanting, in the middle of its picture."""
+    wide = im.getbbox()
+    q = im.crop(wide).resize(((wide[2] - wide[0]) * 5, (wide[3] - wide[1]) * 5), 0).rotate(45, Image.NEAREST, expand=True)
+    q = q.crop(q.getbbox())
+    z = Image.new('RGBA', (max(q.size),) * 2)
+    z.paste(q, ((z.width - q.width) // 2, (z.height - q.height) // 2))
+    z = z.resize((64, 64), Image.BOX)
+    z.putalpha(z.getchannel('A').point(lambda v: 255 if v > 110 else 0))
+    return z
+
+
+def main():
+    import bedrock2 as New
     every = {**art.WEAPONS, **art.BOMBS, **art.BAGS}
     models, anims = [], {}
     for n, p in every.items():
         im = p.image()
         if p.n == 64:
-            wide = im.getbbox()
-            q = im.crop(wide).resize(((wide[2] - wide[0]) * 5, (wide[3] - wide[1]) * 5), 0).rotate(45, Image.NEAREST, expand=True)
-            q = q.crop(q.getbbox())
-            z = Image.new('RGBA', (max(q.size),) * 2)
-            z.paste(q, ((z.width - q.width) // 2, (z.height - q.height) // 2))
-            z = z.resize((64, 64), Image.BOX)
-            z.putalpha(z.getchannel('A').point(lambda v: 255 if v > 110 else 0))
-            pic(z, 'textures/items/arms/' + n)
+            pic(slanted(im), 'textures/items/arms/' + n)
             pic(im, 'textures/entity/arms/' + n)
             u = .36 if n == 'rocket_launcher' else .3
             models.append(geometry(n, 64, 64, [{'name': 'gun', 'binding': 'q.item_slot_to_bone_name(c.item_slot)', 'cubes': cubes(im, GRIP[n], 2 if n != 'chainsaw' else 1.8, u)}]))
@@ -173,7 +179,7 @@ if __name__ == '__main__':
     box, free = {'minecraft:collision_box': {'width': .25, 'height': .25}}, {'minecraft:conditional_bandwidth_optimization': {}}
     for n in ('hand_grenade', 'smoke_grenade', 'flashbang'): entity('thrown_' + n, {**box, 'minecraft:health': {'value': 1, 'max': 1}, 'minecraft:physics': {}, **STILL}, sprite(n))
     for n, picture, g in (('dynamite', 'dynamite', .05), ('fire_bottle', 'fire_bottle', .05), ('sticky_bomb', 'sticky_bomb', .05), ('throwing_knife', 'throwing_knife', .05), ('rocket', 'rocket', 0), ('shot_grenade', 'hand_grenade', .05)):
-        entity(n if n.startswith('shot') else 'thrown_' + n, {**box, 'minecraft:physics': {}, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False}, 'minecraft:projectile': {'on_hit': {'stick_in_ground': {'shake_time': 0}}, 'power': 1.1, 'gravity': g, 'inertia': 1.0 if n == 'rocket' else .99, 'liquid_inertia': .6, 'uncertainty_base': 0, 'uncertainty_multiplier': 0, 'offset': [0, -.1, 0], 'anchor': 1}, **free}, sprite(picture))
+        entity(n if n.startswith('shot') else 'thrown_' + n, {**box, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False}, 'minecraft:projectile': {'on_hit': {'stick_in_ground': {'shake_time': 0}}, 'power': 1.1, 'gravity': g, 'inertia': 1.0 if n == 'rocket' else .99, 'liquid_inertia': .6, 'uncertainty_base': 0, 'uncertainty_multiplier': 0, 'offset': [0, -.1, 0], 'anchor': 1}, **free}, sprite(picture))
     entity('stuck_bomb', {**box, 'minecraft:health': {'value': 1, 'max': 1}, 'minecraft:physics': {'has_gravity': False, 'has_collision': False}, **STILL}, sprite('sticky_bomb'))
     # the missile: 1.9 blocks long, its point to the north
     t = Image.new('RGBA', (32, 32))
@@ -186,39 +192,37 @@ if __name__ == '__main__':
     anims['animation.ls.arms.missile'] = {'loop': True, 'bones': {'body': {'rotation': ["q.property('ls:pitch')", 0, 0], 'scale': 1.6}}}
     entity('missile', {'minecraft:collision_box': {'width': 1, 'height': 1}, 'minecraft:health': {'value': 1, 'max': 1}, 'minecraft:physics': {'has_gravity': False, 'has_collision': False}, **STILL},
         {'materials': {'default': 'entity_alphatest'}, 'textures': {'default': 'textures/entity/arms/missile'}, 'geometry': {'default': 'geometry.ls.missile'}, 'render_controllers': ['controller.render.default'], 'animations': {'fly': 'animation.ls.arms.missile'}, 'scripts': {'animate': ['fly']}}, props={'ls:pitch': {'type': 'float', 'range': [-90.0, 90.0], 'default': 0.0, 'client_sync': True}})
+    New.write(models, anims)
     # blocks
     pic(Image.open(ROOT + '/java/src/main/resources/assets/living_seasons/textures/block/x_putty.png'), 'textures/blocks/arms/x_putty')
     terrain['ls_x_putty'] = {'textures': 'textures/blocks/arms/x_putty'}
     shapes = []
     for n, bs in D.SHAPES.items():
-        cs = []
-        for a, b, tex in bs:
-            w, h, d = (round(b[i] - a[i], 3) for i in range(3))
-            fit = lambda v, l: [round(min(max(0, v), max(0, 16 - l)), 3), min(16, l)]
-            u, v, z = fit(a[0], w), fit(16 - b[1], h), fit(a[2], d)
-            f = lambda p, q: {'uv': [p[0], q[0]], 'uv_size': [p[1], q[1]], 'material_instance': tex}
-            cs.append({'origin': [round(8 - b[0], 3), a[1], round(a[2] - 8, 3)], 'size': [w, h, d], 'uv': {'north': f(u, v), 'south': f(u, v), 'west': f(z, v), 'east': f(z, v), 'up': f(u, z), 'down': f(u, z)}})
+        cs = [New.block_cube(box) for box in bs]
         shapes.append(geometry(n, 16, 16, [{'name': 'box', 'pivot': [0, 0, 0], 'cubes': cs}]))
+    for n in ('sniper_turret', 'machine_gun_turret'): shapes.append(geometry(n + '_whole', 16, 16, [{'name': 'box', 'pivot': [0, 0, 0], 'cubes': [New.block_cube(box) for box in D.SHAPES[n] + D.SHAPES[n + '_head']]}]))
     wr(RP + 'models/blocks/ls_arms.geo.json', json.dumps({'format_version': '1.21.0', 'minecraft:geometry': shapes}, separators=(',', ':')))
     wr(RP + 'models/entity/ls_arms.geo.json', json.dumps({'format_version': '1.16.0', 'minecraft:geometry': models}, separators=(',', ':')))
     wr(RP + 'animations/ls_arms.json', {'format_version': '1.8.0', 'animations': anims})
     nuke = json.load(open(BP + 'blocks/lab/nuke.json', encoding='utf8'))
-    def skins(*shape): tex = sorted({t for s in shape for *_, t in D.SHAPES[s]}); return {'*': {'texture': 'ls_' + tex[0], 'render_method': 'opaque'}, **{t: {'texture': 'ls_' + t, 'render_method': 'opaque'} for t in tex}}
+    def skins(*shape): tex = sorted({b[2] for s in shape for b in D.SHAPES[s]}); return {'*': {'texture': 'ls_' + tex[0], 'render_method': 'opaque'}, **{t: {'texture': 'ls_' + t, 'render_method': 'opaque'} for t in tex}}
     for n in ('mini_nuke', 'neutron_bomb', 'giant_nuke'):
         o = json.loads(json.dumps(nuke))
         b = o['minecraft:block']
         b['description']['identifier'] = 'ls:' + n
         b['components'].update({'minecraft:geometry': 'geometry.ls.' + n, 'minecraft:material_instances': skins(n), 'minecraft:display_name': f'tile.ls:{n}.name'})
         wr(BP + f'blocks/arms/{n}.json', o)
-    def block(n, comps, states=None, perms=None):
+    def block(n, comps, states=None, perms=None, traits=None):
         d = {'identifier': 'ls:' + n, 'menu_category': {'category': 'items'}}
         if states: d['states'] = states
+        if traits: d['traits'] = traits
         wr(BP + f'blocks/arms/{n}.json', {'format_version': '1.21.120', 'minecraft:block': {'description': d, 'components': {'minecraft:display_name': f'tile.ls:{n}.name', 'minecraft:light_dampening': 0, 'minecraft:destructible_by_mining': {'seconds_to_destroy': 1}, 'minecraft:destructible_by_explosion': {'explosion_resistance': 0.5}, **comps}, **({'permutations': perms} if perms else {})}})
     low = lambda h: {'minecraft:selection_box': {'origin': [-7, 0, -7], 'size': [14, h, 14]}, 'minecraft:collision_box': False, 'minecraft:placement_filter': {'conditions': [{'allowed_faces': ['up']}]}}
     every_ = lambda t: {'minecraft:tick': {'interval_range': [t, t], 'looping': True}}
     block('land_mine', {'minecraft:geometry': 'geometry.ls.land_mine', 'minecraft:material_instances': skins('land_mine'), 'minecraft:map_color': '#54603a', **low(3), **every_(5), 'ls:land_mine': {}}, {'ls:wait': list(range(9))})
     block('remote_bomb', {'minecraft:geometry': 'geometry.ls.remote_bomb', 'minecraft:material_instances': skins('remote_bomb'), 'minecraft:map_color': '#c4a878', 'minecraft:selection_box': {'origin': [-6, 0, -4], 'size': [12, 7, 8]}, 'minecraft:collision_box': {'origin': [-6, 0, -4], 'size': [12, 7, 8]}})
     block('bear_trap', {'minecraft:geometry': 'geometry.ls.bear_trap', 'minecraft:material_instances': skins('bear_trap', 'bear_trap_sprung'), 'minecraft:map_color': '#5c6470', **low(3), **every_(4), 'ls:bear_trap': {}}, {'ls:set': [True, False]}, [{'condition': "q.block_state('ls:set') == false", 'components': {'minecraft:geometry': 'geometry.ls.bear_trap_sprung'}}])
+    New.blocks(block, skins, low, every_)
     # Barbed wire came ready made from the Stone Age Mod, so only its names and recipe are written here.
     terrain['ls_barbed_wire'] = {'textures': 'textures/blocks/arms/barbed_wire'}
     items['ls_barbed_wire'] = {'textures': 'textures/items/arms/barbed_wire'}
@@ -227,11 +231,19 @@ if __name__ == '__main__':
     for n, (rows, key, k, where) in D.SHAPED.items():
         first = next((ident(v) for v in key.values() if v[0] != '#' and v not in (D.L, D.G)), 'minecraft:leather')
         wr(BP + f'recipes/arms/{n}.json', {'format_version': '1.21.0', 'minecraft:recipe_shaped': {'description': {'identifier': 'ls:' + n}, 'tags': ['gunsmith_table' if where == 'gunsmith' else 'crafting_table'], 'unlock': [{'item': first}], 'pattern': trim(rows), 'key': {c: what(v) for c, v in key.items()}, 'result': {'item': 'ls:' + n, 'count': k}}})
+    # No name for all leaves together here, so there is one recipe for each kind.
+    o = json.load(open(BP + 'recipes/arms/pit_cover.json', encoding='utf8'))
+    os.remove(BP + 'recipes/arms/pit_cover.json')
+    for w in 'oak spruce birch jungle acacia dark_oak mangrove cherry pale_oak azalea'.split():
+        r = o['minecraft:recipe_shaped']
+        leaf = {'item': f'minecraft:{w}_leaves'}
+        r['description']['identifier'], r['unlock'], r['key']['L'] = f'ls:pit_cover_{w}', [leaf], leaf
+        wr(BP + f'recipes/arms/pit_cover_{w}.json', o)
     for n, (parts, k) in D.SHAPELESS.items():
         wr(BP + f'recipes/arms/{n}.json', {'format_version': '1.21.0', 'minecraft:recipe_shapeless': {'description': {'identifier': 'ls:' + n}, 'tags': ['crafting_table'], 'unlock': [{'item': ident(parts[0])}], 'ingredients': [what(v) for v in parts], 'result': {'item': 'ls:' + n, 'count': k}}})
     merge('textures/item_texture.json', 'texture_data', items)
     merge('textures/terrain_texture.json', 'texture_data', terrain)
-    merge('blocks.json', None, {**{'ls:' + n: {'sound': 'iron' if 'wire' not in n else 'chain'} for n in D.BLOCK_NAMES}, 'ls:remote_bomb': {'sound': 'cloth'}})
+    merge('blocks.json', None, {**{'ls:' + n: {'sound': 'iron' if 'wire' not in n else 'chain'} for n in D.BLOCK_NAMES}, 'ls:remote_bomb': {'sound': 'cloth'}, 'ls:c4_door_charge': {'sound': 'cloth'}, 'ls:deadfall': {'sound': 'stone'}, 'ls:pit_cover': {'sound': 'grass'}, **{'ls:' + n: {'sound': 'wood'} for n in ('snare', 'rabbit_snare', 'stakes')}})
     for p in (RP + 'texts/en_US.lang', BP + 'texts/en_US.lang'):
         if not os.path.exists(p): continue
         s = open(p, encoding='utf8', newline='').read()
@@ -241,8 +253,10 @@ if __name__ == '__main__':
     # the book
     OTHER = dict(battle_axe='Slow, and hits hard', smoke_grenade='Mobs in the smoke or after somebody in it stop where they are', nuclear_missile='Look at a place at least 52 blocks away and use it', barbed_wire=D.TIPS['barbed_wire'],
         **{n: f'{r * 9} slots. Use it to set it down, use it again to open it, hit it to take it along. Empty it before you make a bigger one of it' for n, r in ROWS.items()})
+    OTHER.update(New.TIPS)
     BIG = ['mini_nuke', 'neutron_bomb', 'giant_nuke', 'nuclear_missile']
     CH = [('Weapons', 'katana', [n for n in D.NAMES if n in art.WEAPONS] + ['rocket']), ('Bombs and traps', 'dynamite', ['dynamite', 'hand_grenade', 'smoke_grenade', 'flashbang', 'fire_bottle', 'sticky_bomb', 'land_mine', 'remote_bomb', 'detonator', *BIG, 'bear_trap', 'barbed_wire']), ('Bags', 'book_bag', list(ROWS))]
+    CH = [(t, i, n + next((m for u, m in New.CHAPTERS if u == t), [])) for t, i, n in CH] + [(t, n[0], n) for t, n in New.CHAPTERS[2:]]
     out = []
     for title, icon, names in CH:
         pages = []
@@ -250,7 +264,13 @@ if __name__ == '__main__':
             name = {**D.NAMES, **D.BLOCK_NAMES}[n]
             if n in D.SHAPED: rows, key, k, where = D.SHAPED[n]; text = f"At the {'Gunsmith Table' if where == 'gunsmith' else 'crafting table'}:\n\n{says(rows, key)}"
             else: parts, k = D.SHAPELESS[n]; text = 'At the crafting table, in any order:\n\n' + ', '.join(re.sub(r'^.*:', '', v).replace('_', ' ') for v in parts)
-            pages.append([name, 'textures/items/arms/' + (n if n in every or n == 'barbed_wire' else 'dynamite'), f"{OTHER.get(n, D.TIPS[n])}.\n\n{text}\n\nMakes {k}.\n"])
+            pages.append([name, 'textures/items/arms/' + (n if n in every or n == 'barbed_wire' or n in New.ALL else 'dynamite'), f"{OTHER.get(n, D.TIPS[n])}.\n\n{text}\n\nMakes {k}.\n"])
         out.append([title, 'textures/items/arms/' + icon, pages])
     wr(BP + 'scripts/arms/table.js', '/** Pages of the Gun Handbook about everything that is not a gun. Made by a script, like the pictures. */\nexport const CHAPTERS = [\n' + '\n'.join('  ' + json.dumps(c, ensure_ascii=False) + ',' for c in out) + '\n];')
-    print('Bedrock:', len(models), 'models,', max(len(b['cubes']) for g in models for b in g['bones']), 'boxes at most')
+    print('Bedrock:', len(models), 'models,', max(len(b.get('cubes', [])) for g in models for b in g['bones']), 'boxes at most')
+
+
+if __name__ == '__main__':
+    # Under its own name, so that bedrock2 fills the same lists.
+    import bedrock
+    bedrock.main()

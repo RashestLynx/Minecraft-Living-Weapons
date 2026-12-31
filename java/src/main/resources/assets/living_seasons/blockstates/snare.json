@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,set=true": {
+      "model": "living_seasons:block/snare"
+    },
+    "facing=east,set=true": {
+      "model": "living_seasons:block/snare",
+      "y": 90
+    },
+    "facing=south,set=true": {
+      "model": "living_seasons:block/snare",
+      "y": 180
+    },
+    "facing=west,set=true": {
+      "model": "living_seasons:block/snare",
+      "y": 270
+    },
+    "facing=north,set=false": {
+      "model": "living_seasons:block/snare_sprung"
+    },
+    "facing=east,set=false": {
+      "model": "living_seasons:block/snare_sprung",
+      "y": 90
+    },
+    "facing=south,set=false": {
+      "model": "living_seasons:block/snare_sprung",
+      "y": 180
+    },
+    "facing=west,set=false": {
+      "model": "living_seasons:block/snare_sprung",
+      "y": 270
+    }
+  }
+}

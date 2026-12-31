@@ -1,5 +1,5 @@
 // Plays the add-on on Mojang's own server with a simulated player. Started by test/server.py, never part of the add-on.
-import { world, system, ItemStack, BlockPermutation } from "@minecraft/server";
+import { world, system, ItemStack, BlockPermutation, EquipmentSlot, InputPermissionCategory } from "@minecraft/server";
 import { spawnSimulatedPlayer } from "@minecraft/server-gametest";
 import { ITEMS, BLOCKS, ENTITIES, PARTS } from "./lists.js";
 
@@ -25,6 +25,8 @@ async function fresh(...things) {
   for (const e of dim.getEntities({ location: { x: 40, y: Y, z: 40 }, maxDistance: 70 })) if (e.typeId !== "minecraft:player") e.remove();
   for (const e of p.getEffects()) p.removeEffect(e.typeId);
   bag().clearAll();
+  p.stopUsingItem();
+  p.selectedSlotIndex = 0;
   things.forEach(([id, n = 1], i) => bag().setItem(i, new ItemStack(id, n)));
   p.selectedSlotIndex = 0;
   p.extinguishFire?.();
@@ -33,6 +35,16 @@ async function fresh(...things) {
   p.setRotation?.({ x: 0, y: 0 });
   await wait(6);
 }
+const worn = (slot, id, who = p) => who.getComponent("minecraft:equippable").setEquipment(slot, id && new ItemStack(id));
+/** Kept in a name of its own: the game forgets items that nobody holds. */
+const dent = (slot = 0) => { const s = bag().getItem(slot), d = s?.getComponent("minecraft:durability"); return d?.damage; };
+const mob = (type, x, z, y = Y) => dim.spawnEntity("minecraft:" + type, { x, y, z });
+/** The simulated player only ever puts down what is in its first pocket. */
+const put = async (slot, x, z, id, y = Y) => { if (slot) bag().swapItems(0, slot, bag()); p.selectedSlotIndex = 0; await wait(6); p.useItemInSlotOnBlock(0, { x, y: y - 1, z }, "Up", { x: 0.5, y: 1, z: 0.5 }); const r = await until(() => block(x, y, z).typeId === id, 10); await wait(2); p.stopUsingItem(); await wait(20); if (slot) bag().swapItems(0, slot, bag()); return r; };
+/** What the lore of a box says. */
+const boxed = (slot) => (bag().getItem(slot)?.getLore() ?? []).join().replace(/§./g, "");
+const touch = async (x, z, y = Y) => { p.interactWithBlock({ x, y, z }, "Up"); await wait(4); };
+const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 /** Somebody who stays where they are. */
 const stand = (z, type = "minecraft:cow", x = 40.5) => { const e = dim.spawnEntity(type, { x, y: Y, z }); e.addEffect("slowness", 9999, { amplifier: 20, showParticles: false }); return e; };
 const aim = async (at) => { p.lookAtLocation(at); await wait(4); };
@@ -63,7 +75,7 @@ const parts = {
     ok(await until(() => z.getEffect("slowness")?.amplifier === 6 || (z.removeEffect("slowness"), false), 160), "smoke stops a zombie");
     await fresh(["ls:flashbang", 2]); z = stand(38.5); await aim({ x: 40.5, y: Y, z: 37 }); await use();
     ok(await until(() => z.getEffect("blindness"), 130), "flashbang blinds a mob"); ok(p.getEffect("blindness"), "flashbang blinds the thrower");
-    await fresh(["ls:fire_bottle", 2]); z = stand(38.5, "minecraft:cow", 41.5); await aim({ x: 40.5, y: Y + 1.6, z: 60 }); await use();
+    await fresh(["ls:fire_bottle", 2]); z = stand(39.5, "minecraft:cow", 41.5); await aim({ x: 40.5, y: Y + 1.6, z: 60 }); await use();
     ok(await until(() => { let n = 0; for (let x = 35; x < 46; x++) for (let q = 34; q < 46; q++) if (block(x, Y, q).typeId.endsWith("fire")) n++; return n > 4; }, 60), "fire bottle burns the ground"); ok(await until(() => hp(z) < 10, 40), `fire bottle hurts (${hp(z)})`);
     await fresh(["ls:sticky_bomb", 2]); z = stand(34.5); await aim({ x: 40.5, y: Y + 1, z: 34.5 }); await use();
     if (ok(await until(() => near("ls:stuck_bomb", z.location, 4).length, 40), "sticky bomb sticks to a cow")) { z.teleport({ x: 45.5, y: Y, z: 45.5 }); await wait(4); ok(near("ls:stuck_bomb", { x: 45.5, y: Y, z: 45.5 }, 3).length, "and goes along with it"); ok(await until(() => hp(z) < 10, 110), "and goes off"); }
@@ -126,6 +138,85 @@ const parts = {
     const tree = (leaf) => { fill([40, Y, 33], [40, Y + 6, 33], "oak_log"); if (leaf) for (let x = 38; x <= 42; x++) for (let q = 31; q <= 35; q++) if (x !== 40 || q !== 33) block(x, Y + 5, q).setPermutation(BlockPermutation.resolve("minecraft:oak_leaves", { persistent_bit: false, update_bit: false })); };
     const logs = () => { let n = 0; for (let y = 0; y < 8; y++) if (block(40, Y + y, 33).typeId === "minecraft:oak_log") n++; return n; };
     for (const [leaf, left] of [[true, 0], [false, 6]]) { await fresh(["ls:chainsaw"]); tree(leaf); await aim({ x: 40.5, y: Y + 0.5, z: 33 }); p.breakBlock({ x: 40, y: Y, z: 33 }, "North"); await until(() => logs() < 7, 80); await wait(5); ok(logs() === left, `chainsaw: ${leaf ? "tree" : "log pillar"} has ${logs()} logs left, wanted ${left}`); p.stopBreakingBlock?.(); }
+  },
+  /** Whatever flies stops at a wall, however thin it is and however fast it comes. */
+  async walls() {
+    const seen = []; world.afterEvents.entitySpawn.subscribe(({ entity: e }) => { try { if (e.typeId === "ls:stuck_hook" || e.typeId === "ls:stuck_bomb" || (e.typeId === "minecraft:item" && /knife|bola/.test(e.getComponent("minecraft:item").itemStack.typeId))) seen.push({ ...e.location }); } catch (x) {} });
+    for (const [id, up, z] of [["grappling_hook", 8, 30.5], ["grappling_hook", 1.6, 31.2], ["grappling_hook", 6, 35.5], ["bola", 5, 33.5], ["bola", 2, 34.1], ["sticky_bomb", 2, 30.5], ["sticky_bomb", 4, 34.5], ["sticky_bomb", 6, 35.8], ["throwing_knife", 5, 33.5], ["throwing_knife", 2, 31.7]]) {
+      await fresh(["ls:" + id, 2]); fill([34, Y, 38], [47, Y + 12, 38], "obsidian"); p.teleport({ x: 40.5, y: Y, z }); await wait(5); await aim({ x: 40.5, y: Y + up, z: 38 }); seen.length = 0; await use(); await until(() => seen.length, 30); const l = seen[0]; ok(l && l.z > 37.4 && l.z < 38.1, `${id} stops at the wall (${l && [l.y - Y, l.z].map((n) => n.toFixed(1))})`); }
+    for (const [id, ammo] of [["tranquilizer_gun", "tranquilizer_dart"], ["rocket_launcher", "rocket"]]) { await fresh(["ls:" + id], ["ls:" + ammo, 2]); fill([34, Y, 38], [47, Y + 12, 38], "obsidian"); const c = stand(40.2); await aim({ x: 40.5, y: Y + 0.9, z: 40 }); await use(); await wait(30); ok(c.getEffect("slowness")?.amplifier === 20 && block(40, Y, 38).typeId === "minecraft:obsidian", `${id} does not reach a cow behind it`); }
+  },
+  async taser() {
+    await fresh(["ls:taser"], ["ls:battery", 2]); const z = mob("zombie", 40.5, 34.5), other = spawnSimulatedPlayer({ dimension: dim, x: 46.5, y: Y, z: 30.5 }, "Other", "Survival"); await wait(10);
+    await aim({ x: z.location.x, y: Y + 1, z: z.location.z }); const at = { ...z.location }; await use(); await wait(3);
+    ok(z.getEffect("slowness")?.amplifier === 9 && hp(z) >= 18, `taser drops a zombie and hardly hurts it (${hp(z)})`); const lay = { ...z.location }; p.teleport({ x: lay.x, y: Y, z: lay.z - 1.2 }); const h = hp(p); await wait(55);
+    ok(flat(z.location, lay) < 0.3 && hp(p) === h, `it stays there and hurts nobody (${flat(z.location, lay).toFixed(2)}, ${hp(p)})`);
+    ok(await until(() => flat(z.location, lay) > 0.5 || hp(p) < h, 140), "then it gets up and comes on"); z.remove(); p.getComponent("minecraft:health").resetToMaxValue();
+    fill([42, Y, 33], [50, Y + 3, 33], "stone"); const far = mob("cow", 44.5, 34.7); p.teleport({ x: 44.5, y: Y, z: 30.5 }); await aim({ x: 44.5, y: Y + 1, z: 34.7 }); await wait(50); await use(); await wait(3); ok(!far.getEffect("slowness"), "taser does not go through walls"); far.remove(); await wait(60);
+    p.teleport({ x: 43.5, y: Y, z: 30.5 }); other.teleport({ x: 46.5, y: Y, z: 30.5 }); await wait(20); await aim({ x: 46.5, y: Y + 1, z: 30.5 }); await use(); await wait(4);
+    const can = () => other.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement); ok(!can() && hp(other) >= 18, `taser takes the legs from another player (${hp(other)})`);
+    other.getComponent("minecraft:inventory").container.setItem(0, new ItemStack("ls:dynamite", 2)); other.useItemInSlot(0); await wait(3); ok(other.getComponent("minecraft:inventory").container.getItem(0)?.amount === 2, "who cannot throw anything");
+    other.lookAtEntity(p); other.attackEntity(p); await wait(3); ok(hp(p) === 20, `nor hit (${hp(p)})`); await wait(85); ok(can(), "and after four seconds can walk again");
+    await wait(10); await use(); await wait(3); ok(can(), "it does not work again right away"); await wait(100); await use(); await wait(3); ok(!can(), "but a little later"); await wait(90);
+    const s = bag().getItem(0), d = s.getComponent("minecraft:durability"); ok(d.damage === 5, `five shots are gone (${d.damage})`); d.damage = d.maxDurability; bag().setItem(0, s); await use(); await wait(2);
+    ok(count("ls:battery") === 1 && dent() === 1, `a new battery goes in by itself (${count("ls:battery")})`); other.disconnect?.();
+  },
+  async sleep() {
+    await fresh(["ls:tranquilizer_gun"], ["ls:tranquilizer_dart", 3]); const c = mob("cow", 40.5, 36.5); await wait(5); await aim({ x: c.location.x, y: Y + 0.9, z: c.location.z }); await use();
+    if (ok(await until(() => c.getEffect("slowness")?.amplifier === 9, 20), "a dart puts a cow to sleep")) { ok(hp(c) === 10 && count("ls:tranquilizer_dart") === 2, "without hurting it"); const l = { ...c.location }; await wait(100); ok(flat(l, c.location) < 0.3, "it sleeps on"); c.applyDamage(1); await wait(3); ok(!c.getEffect("slowness"), "and wakes when it is hurt"); }
+    await fresh(["ls:bola", 3]); const g = mob("pig", 40.5, 35.5); await wait(5); await aim({ x: g.location.x, y: Y + 0.6, z: g.location.z }); await use(); ok(await until(() => g.getEffect("slowness"), 20), "a bola ties a pig"); const l = { ...g.location }; await wait(60);
+    ok(flat(l, g.location) < 0.6 && drops("ls:bola", g.location, 9).length + (count("ls:bola") - 2) === 1, `it stays, and the bola lies there (${flat(l, g.location).toFixed(2)})`); ok(await until(() => !g.getEffect("slowness"), 140), "and is free after 8 seconds");
+    await fresh(["ls:tactical_crossbow"], ["minecraft:arrow", 5]); const i = stand(42.5, "minecraft:iron_golem"); await aim({ x: 40.5, y: Y + 1.6, z: 42.5 }); p.useItemInSlot(0); await wait(8); const early = bag().getItem(0).typeId; await wait(8); p.stopUsingItem(); await wait(2);
+    ok(early === "ls:tactical_crossbow" && bag().getItem(0)?.typeId === "ls:tactical_crossbow_full" && count("minecraft:arrow") === 4, `crossbow loads in under a second (${early}, ${bag().getItem(0)?.typeId})`); await wait(12); ok(hp(i) === 100, "and does not go off by itself"); await use();
+    ok(await until(() => hp(i) < 92, 30), `and shoots hard (${hp(i)})`); const w = bag().getItem(0); ok(w?.typeId === "ls:tactical_crossbow" && w.getComponent("minecraft:durability").damage === 1, "it is empty then and wears");
+  },
+  async sight() {
+    await fresh(["ls:tactical_crossbow"], ["ls:red_dot_sight", 1], ["minecraft:arrow", 3]); block(40, Y, 33).setType("ls:gunsmith_table"); await aim({ x: 40.5, y: Y + 0.5, z: 33 }); let held; const heard = world.beforeEvents.playerInteractWithBlock.subscribe((e) => { held = e.itemStack?.typeId; }); p.useItemInSlotOnBlock(0, { x: 40, y: Y, z: 33 }, "North", { x: 0.5, y: 0.5, z: 0 }); await wait(4); p.stopUsingItem(); await wait(10); world.beforeEvents.playerInteractWithBlock.unsubscribe(heard); const lore = () => (bag().getItem(0)?.getLore() ?? []).join();
+    ok(!count("ls:red_dot_sight") && lore().includes("Red Dot"), `the table puts a sight on the crossbow (${lore()}, used with ${held})`); block(40, Y, 33).setType("air"); await wait(10); p.useItemInSlot(0); await wait(18); p.stopUsingItem(); await wait(2); ok(bag().getItem(0)?.typeId === "ls:tactical_crossbow_full" && lore().includes("Red Dot"), `it stays on when it is loaded (${bag().getItem(0)?.typeId}, ${lore()})`);
+  },
+  async snares() {
+    await fresh(["ls:snare", 2], ["ls:rabbit_snare"], ["ls:deadfall"], ["ls:stakes", 5]); ok(await put(0, 40, 33, "ls:snare") && await put(1, 42, 33, "ls:rabbit_snare") && await put(2, 38, 33, "ls:deadfall"), "snares and deadfall are placed"); p.teleport({ x: 40.5, y: Y, z: 22.5 });
+    let z = mob("husk", 40.5, 33.5), c = mob("chicken", 42.5, 33.5), g = mob("pig", 38.5, 33.5); const set = (x) => block(x, Y, 33).permutation.getState("ls:set");
+    ok(await until(() => !set(40) && !set(42) && !set(38), 30), "all three snap shut"); ok(hp(g) <= 0 || !g.isValid, `deadfall kills a pig (${hp(g)})`); await wait(80); ok(flat(z.location, { x: 40.5, z: 33.5 }) < 0.7 && flat(c.location, { x: 42.5, z: 33.5 }) < 0.7 && hp(c) === 4, `both are held (${flat(z.location, { x: 40.5, z: 33.5 }).toFixed(2)}, ${flat(c.location, { x: 42.5, z: 33.5 }).toFixed(2)})`);
+    block(42, Y, 33).setType("air"); await wait(3); ok(!c.getEffect("slowness"), "breaking it lets the hen go"); z.remove(); c.remove(); await wait(3); p.teleport({ x: 38.5, y: Y, z: 31.5 }); await wait(3); await touch(38, 33); ok(set(38), "the deadfall can be set again");
+    p.teleport({ x: 30.5, y: Y, z: 22.5 }); g = mob("pig", 38.5, 39.5); ok(await until(() => !set(38), 200), "and its bait brings a pig");
+    await fresh(["ls:stakes", 5]); for (let x = 36; x <= 45; x++) block(x, Y, 36).setType("ls:stakes"); p.teleport({ x: 40.5, y: Y, z: 31.5 }); z = mob("husk", 40.5, 41.5); ok(await until(() => hp(z) < 20, 160), `stakes hurt a husk that runs through (${hp(z)})`);
+    await fresh(["ls:snare", 2]); p.teleport({ x: 40.5, y: Y, z: 33.5 }); block(40, Y, 33).setType("ls:snare"); await wait(12); const held = () => !p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement); ok(held(), "a snare catches a player"); await wait(85); ok(!held(), "and lets go after four seconds");
+    await fresh(); fill([39, Y - 3, 39], [41, Y - 1, 41], "air"); for (let x = 39; x <= 41; x++) for (let q = 39; q <= 41; q++) if (x !== 40 || q !== 40) block(x, Y - 1, q).setType("ls:pit_cover"); block(40, Y - 1, 40).setType("ls:pit_cover"); await wait(12);
+    c = mob("chicken", 40.5, 40.5, Y + 0.1); await wait(15); ok(block(40, Y - 1, 40).typeId === "ls:pit_cover", "a pit cover lies there and carries a hen"); c.remove(); z = mob("husk", 40.5, 40.5, Y + 0.1); ok(await until(() => z.location.y < Y - 1.5 && block(39, Y - 1, 39).isAir, 40), `a husk falls in (${z.location.y})`);
+  },
+  async blasts() {
+    await fresh(["ls:claymore", 2]); ok(await put(0, 40, 34, "ls:claymore"), "claymore is placed"); let b = stand(32.9, "minecraft:zombie"); p.teleport({ x: 30.5, y: Y, z: 24.5 }); await wait(70); ok(block(40, Y, 34).typeId === "ls:claymore", "it does not mind who is behind it"); const h = hp(b); let f = stand(37, "minecraft:zombie");
+    ok(await until(() => block(40, Y, 34).isAir, 20), "it goes off at who walks in front"); await wait(3); ok(hp(f) <= 5 && hp(b) === h && !holes(), `it hurts only them and breaks nothing (${hp(f)}, ${hp(b)}, ${holes()})`);
+    await fresh(["ls:c4_door_charge", 3]); fill([34, Y, 36], [46, Y + 4, 37], "stone_bricks"); block(40, Y + 1, 39).setType("glass"); await aim({ x: 40.5, y: Y + 1.5, z: 36 }); p.teleport({ x: 40.5, y: Y, z: 33.5 }); await wait(3); p.useItemInSlotOnBlock(0, { x: 40, y: Y + 1, z: 36 }, "North", { x: 0.5, y: 0.5, z: 0 });
+    ok(await until(() => block(40, Y + 1, 35).typeId === "ls:c4_door_charge", 10), "door charge sticks to a wall"); await wait(5); p.stopUsingItem(); await touch(40, 35, Y + 1); p.teleport({ x: 40.5, y: Y, z: 25.5 }); await wait(50); ok(!block(40, Y + 1, 35).isAir, "and waits"); await wait(40);
+    let gone = 0; for (let x = 34; x <= 46; x++) for (let y = 0; y < 5; y++) for (let q = 36; q <= 37; q++) if (block(x, Y + y, q).isAir) gone++; ok(gone === 4 && block(40, Y, 37).isAir && !block(40, Y + 1, 39).isAir, `it opens a way as big as a door (${gone})`);
+    await fresh(["ls:c4_door_charge", 3]); fill([34, Y, 36], [46, Y + 4, 36], "stone_bricks"); dim.runCommand(`setblock 40 ${Y + 1} 36 iron_door ["upper_block_bit"=true]`); dim.runCommand(`setblock 40 ${Y} 36 iron_door`); dim.runCommand(`setblock 40 ${Y + 1} 36 iron_door ["upper_block_bit"=true]`); await wait(3); const door = block(40, Y, 36).typeId; block(40, Y + 1, 35).setPermutation(BlockPermutation.resolve("ls:c4_door_charge", { "minecraft:block_face": "north" })); await wait(3); p.teleport({ x: 40.5, y: Y, z: 33.5 }); await wait(3); await touch(40, 35, Y + 1); p.teleport({ x: 40.5, y: Y, z: 25.5 }); await wait(95); ok(door.includes("iron_door") && block(40, Y, 36).isAir && block(40, Y + 1, 36).isAir, `it opens an iron door (${door})`);
+    await fresh(["ls:mortar"], ["ls:dynamite", 9]); p.teleport({ x: 40.5, y: Y, z: 22.5 }, { rotation: { x: 0, y: 0 } }); await wait(4); ok(await put(0, 40, 24, "ls:mortar"), "mortar is placed"); fill([30, Y - 4, 61], [50, Y - 1, 95], "stone"); await touch(40, 24); ok(block(40, Y, 24).permutation.getState("ls:far") === 3, `it is set further (${block(40, Y, 24).permutation.getState("ls:far")})`);
+    for (const far of [1, 3, 6]) { const m = block(40, Y, 24); m.setPermutation(m.permutation.withState("ls:far", far)); p.selectedSlotIndex = 1; await wait(45); const n = count("ls:dynamite"); await touch(40, 24); let last, top = 0; for (let i = 0; i < 260; i++) { const [e] = dim.getEntities({ type: "ls:thrown_dynamite" }); if (!e && last) break; if (e) { last = { ...e.location }; top = Math.max(top, last.y - Y); } await wait(1); }
+      ok(last && Math.abs(last.z - 24.5 - far * 10) < 3 + far && top > far * 3 && count("ls:dynamite") === n - 1, `mortar set to ${far * 10} lands at ${(last?.z - 24.5).toFixed(1)}, ${top.toFixed(0)} up, ${n - count("ls:dynamite")} used`); }
+  },
+  async armor() {
+    const shot = async () => { p.getComponent("minecraft:health").resetToMaxValue(); await wait(12); };
+    await fresh(["ls:riot_shield"]); worn(EquipmentSlot.Chest); worn(EquipmentSlot.Head); const z = stand(34.5, "minecraft:zombie"); await aim({ x: 40.5, y: Y + 1, z: 34.5 }); p.isSneaking = true; await wait(5); await shot(); p.applyDamage(8, { cause: "entityAttack", damagingEntity: z }); await wait(2); ok(hp(p) === 20 && dent() > 0, `riot shield stops what comes from the front (${hp(p)})`);
+    z.teleport({ x: 40.5, y: Y, z: 26.5 }); await shot(); p.applyDamage(8, { cause: "entityAttack", damagingEntity: z }); await wait(2); ok(hp(p) < 20, `not from behind (${hp(p)})`); p.isSneaking = false; z.teleport({ x: 40.5, y: Y, z: 34.5 }); await shot(); p.applyDamage(8, { cause: "entityAttack", damagingEntity: z }); await wait(2); ok(hp(p) < 20, `nor when it is down (${hp(p)})`);
+    const o = spawnSimulatedPlayer({ dimension: dim, x: 40.5, y: Y, z: 34.5 }, "Target", "Survival"); await wait(20); const hurt = async (chest, head) => { await fresh(["ls:mauser_98k"], ["ls:rifle_round", 40]); worn(EquipmentSlot.Chest, chest, o); worn(EquipmentSlot.Head, head, o); o.teleport({ x: 40.5, y: Y, z: 32.5 }); o.addEffect("health_boost", 9999, { amplifier: 9 }); o.getComponent("minecraft:health").resetToMaxValue(); await wait(5); const h0 = hp(o); await aim({ x: 40.5, y: Y + 1.2, z: 32.5 }); await use(); await wait(100); await use(); await wait(6); return h0 - hp(o); };
+    const bare = await hurt(), vest = await hurt("ls:bulletproof_vest"), both = await hurt("ls:bulletproof_vest", "ls:combat_helmet"); ok(bare > 5 && vest < bare * 0.45 && both < vest, `a bullet takes ${bare}, with the vest ${vest}, with both ${both}`); o.disconnect?.();
+    await fresh(); fill([38, Y, 28], [42, Y + 4, 32], "stone"); fill([40, Y, 30], [40, Y + 1, 30], "air"); p.teleport({ x: 40.5, y: Y, z: 30.5 }); await wait(10); ok(!p.getEffect("night_vision"), "dark without goggles"); worn(EquipmentSlot.Head, "ls:night_vision_goggles"); ok(await until(() => p.getEffect("night_vision"), 25), "goggles see in the dark"); await wait(115);
+    const g = p.getComponent("minecraft:equippable").getEquipment(EquipmentSlot.Head); ok(g?.getComponent("minecraft:durability").damage === 5, `and use the battery (${g?.getComponent("minecraft:durability").damage})`); worn(EquipmentSlot.Head); ok(await until(() => !p.getEffect("night_vision"), 15), "off with them, and it is dark");
+  },
+  async turrets() {
+    await fresh(["ls:machine_gun_turret"], ["ls:sniper_turret"], ["ls:rifle_round", 40], ["ls:ammo_box"], ["ls:heavy_round", 20]); ok(await put(0, 38, 33, "ls:machine_gun_turret") && await put(1, 42, 33, "ls:sniper_turret"), "turrets are placed"); await wait(3); const heads = () => near(undefined, { x: 40.5, y: Y, z: 33.5 }, 5).filter((e) => e.typeId.endsWith("_turret_head")); ok(heads().length === 2, `each has its head (${heads().length})`);
+    let z = stand(45.5, "minecraft:husk"), c = stand(41.5, "minecraft:cow", 38.5); await wait(40); ok(hp(z) === 20, "without rounds nothing happens"); p.selectedSlotIndex = 2; await wait(3); await touch(38, 33); ok(!count("ls:rifle_round"), "rounds go in");
+    ok(await until(() => hp(z) <= 0, 100), `the machine gun kills a husk (${hp(z)})`); await wait(20); ok(hp(c) === 10 && hp(p) === 20, "and leaves the cow and the player alone"); p.selectedSlotIndex = 3; await wait(6); await use(3); await wait(8); ok(!count("ls:heavy_round") && boxed(3) === "20 Heavy Round", "ammo goes into the box"); p.stopUsingItem(); await wait(10); await touch(42, 33); ok(boxed(3) === "", `and out of the box into a turret (${boxed(3)})`);
+    c.remove(); z = stand(58.5, "minecraft:husk"); ok(await until(() => hp(z) <= 0, 220), `the sniper kills far away (${hp(z)})`); block(42, Y, 33).setType("air"); await wait(14); ok(heads().length === 1 && drops("ls:heavy_round", { x: 42.5, y: Y, z: 33.5 }).length, "a broken one drops its rounds");
+    await fresh(["ls:ammo_box"], ["ls:glock_17"], ["ls:pistol_round", 30]); await wait(6); await use(); await wait(8); ok(boxed(0) === "30 Pistol Round" && !count("ls:pistol_round"), `the box says what is in it (${boxed(0)})`); p.selectedSlotIndex = 1; await wait(6); await use(1); await wait(70); ok(boxed(0) === "13 Pistol Round", `a gun loads straight from the box (${boxed(0)} left of 30)`);
+  },
+  async moving() {
+    await fresh(["ls:grappling_hook"]); fill([36, Y, 38], [45, Y + 9, 42], "stone"); await aim({ x: 40.5, y: Y + 8, z: 38 }); await use(); ok(await until(() => near("ls:stuck_hook", { x: 40.5, y: Y + 8, z: 38 }, 3).length, 30), "the hook bites into a wall"); let top = 0; const s0 = system.currentTick; ok(await until(() => { top = Math.max(top, p.location.y - Y); return !dim.getEntities({ type: "ls:stuck_hook" }).length; }, 110), `it pulls and lets go (${system.currentTick - s0} ticks, ${top.toFixed(1)} up)`); ok(top > 5, "up the wall");
+    await until(() => p.isOnGround, 100); await wait(10); ok(hp(p) === 20, `without a hurt leg (${hp(p)}), at ${JSON.stringify(p.location)}`); ok(!drops("minecraft:lead", p.location, 30).length && !count("minecraft:lead"), "and no lead is left over");
+    await fresh(["ls:parachute"]); p.teleport({ x: 40.5, y: Y + 20, z: 25.5 }, { rotation: { x: 0, y: 0 } }); await wait(12); p.useItemInSlot(0); await wait(3); ok(dim.getEntities({ type: "ls:parachute" }).length === 1, "the parachute opens"); const a = { ...p.location }; await wait(40); const b = { ...p.location }; ok(a.y - b.y > 3 && a.y - b.y < 12 && b.z - a.z > 6, `it sinks slowly and glides (${(a.y - b.y).toFixed(1)} down, ${(b.z - a.z).toFixed(1)} ahead)`);
+    ok(await until(() => !dim.getEntities({ type: "ls:parachute" }).length, 200), "and is gone on the ground"); await wait(15); ok(hp(p) === 20 && p.location.y < Y + 1.5, `safe (${hp(p)}, ${(p.location.y - Y).toFixed(1)})`);
   },
   async missile() {
     fill([30, Y - 4, 110], [50, Y - 1, 130], "stone"); fill([36, Y, 124], [44, Y + 14, 126], "stone"); await fresh(["ls:nuclear_missile"]);

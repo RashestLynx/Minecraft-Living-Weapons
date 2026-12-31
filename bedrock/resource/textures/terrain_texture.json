@@ -360,6 +360,33 @@
     },
     "ls_barbed_wire": {
       "textures": "textures/blocks/arms/barbed_wire"
+    },
+    "ls_x_wood": {
+      "textures": "textures/blocks/arms/x_wood"
+    },
+    "ls_x_bark": {
+      "textures": "textures/blocks/arms/x_bark"
+    },
+    "ls_x_rope": {
+      "textures": "textures/blocks/arms/x_rope"
+    },
+    "ls_x_rock": {
+      "textures": "textures/blocks/arms/x_rock"
+    },
+    "ls_x_leaf": {
+      "textures": "textures/blocks/arms/x_leaf"
+    },
+    "ls_x_black": {
+      "textures": "textures/blocks/arms/x_black"
+    },
+    "ls_x_carrot": {
+      "textures": "textures/blocks/arms/x_carrot"
+    },
+    "ls_x_clear": {
+      "textures": "textures/blocks/arms/x_clear"
+    },
+    "ls_x_olive": {
+      "textures": "textures/blocks/arms/x_olive"
     }
   }
 }
