@@ -12,6 +12,7 @@ public class LivingWeaponsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		Metals.ORE_BLOCKS.forEach(b -> BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT));
+		ArmsClient.register();
 		GunHud.register();
 		GunFire.register();
 		MushroomCloud.register();

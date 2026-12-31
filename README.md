@@ -1,10 +1,10 @@
 # Living Weapons
 
-30 guns with 11 attachments, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and nukes. For Minecraft Java and
+30 guns with 11 attachments, 12 hand weapons and launchers, bombs, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
 Bedrock. It works by itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and
 [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod).
 
-**[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Spears](#spears) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
+**[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Weapons](#weapons) · [Bombs and traps](#bombs-and-traps) · [Bags](#bags) · [Spears](#spears) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
 
 ![The 30 guns](docs/guns.png)
 
@@ -39,6 +39,9 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Hit with a bayonet** | Left mouse button | The same |
 | **Put attachments on, take them off** | Right-click the Gunsmith Table, then put the gun and the attachments in it | Right-click the Gunsmith Table with the gun in your hand, then choose |
 | **Flashlight on and off** | Right mouse button | The same |
+| **Throw, launch, press the Detonator** | Right mouse button | The same |
+| **Flamethrower, Compound Bow** | Hold the right mouse button | The same |
+| **Backpack** | Right mouse button opens it | Right mouse button sets it down. Right-click it to open it, hit it to take it along |
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
 
@@ -130,6 +133,56 @@ How to shoot, aim and reload is under [Controls](#controls).
 
 Not every gun takes every attachment. The Gun Handbook says which ones fit.
 
+## Weapons
+
+![The new weapons, bombs and bags](docs/weapons.png)
+
+| Weapon | Damage | What it does |
+|---|---|---|
+| Combat Knife | 5 | Stabs fast |
+| Machete | 6 | Cuts leaves, vines and cobwebs at once |
+| Katana | 9 | Reaches one and a half blocks further than a sword |
+| Battle Axe | 12 | Slow. On Java it breaks shields |
+| War Hammer | 11 | Slow. Throws back everything around the one it hits |
+| Spiked Bat | 7 | Knocks hard |
+| Throwing Knife | 5 | Throw it, then pick it up again |
+| Compound Bow | | Its arrows fly half as fast again as a bow's |
+| Rocket Launcher | | Shoots Rockets. A big explosion where they land |
+| Grenade Launcher | | Shoots Hand Grenades, which then go off where they hit |
+| Flamethrower | | Sets everything ahead on fire. One blaze powder lasts two seconds |
+| Chainsaw | 8 | Fells a whole tree. Sneak to cut only one log. It leaves alone what somebody built |
+
+The launchers, the flamethrower and the rockets are made at the Gunsmith Table and are in the **Gun Handbook**, the rest at a crafting table.
+
+## Bombs and traps
+
+| | What it does |
+|---|---|
+| Dynamite | Goes off where it lands and digs a hole |
+| Hand Grenade | Goes off after 4 seconds. Breaks no blocks |
+| Smoke Grenade | Mobs lose sight of you for 15 seconds. On Bedrock they stop where they are |
+| Flashbang | Blinds and slows everybody who sees it, you too |
+| Fire Bottle | Burns where it breaks |
+| Sticky Bomb | Sticks to walls and to mobs, goes off after 4 seconds |
+| Land Mine | Ready after 2 seconds, then goes off under whoever steps on it, you too. Sneak past it |
+| Remote Bomb | Goes off when you press your Detonator. That sets off all of yours that are near |
+| Bear Trap | Snaps shut, hurts and holds for 6 seconds. Use it to set it again |
+| Barbed Wire | Slows and hurts who walks through |
+
+The last two come from the Stone Age Mod.
+
+## Bags
+
+| Bag | Slots |
+|---|---|
+| Book Bag | 9 |
+| Big Book Bag | 18 |
+| Hiking Backpack | 27 |
+| Army Backpack | 54 |
+
+Each is made out of the one before it. On Java what is inside moves along into the bigger one. On Bedrock empty it first: a full one does not
+fit into a recipe. Bags do not go into bags.
+
 ## Spears
 
 Twelve spears, made like the game's own: an ingot on two sticks. They stab, charge, lunge and take enchantments like any spear, and
@@ -201,8 +254,18 @@ shows how bad it is.
 
 Set one down, choose 30, 60 or 120 seconds, start it and run. The buttons are under [Controls](#controls).
 
-A Nuke hurts everything within 48 blocks and digs a crater 48 blocks across. A Hydrogen Bomb reaches 80 blocks and digs one 80 across. The land
-around it burns, and the place stays radioactive for three days. Walls between you and the blast help.
+| | Reaches | Crater across |
+|---|---|---|
+| Mini Nuke | 24 blocks | 24 blocks |
+| Nuke | 48 blocks | 48 blocks |
+| Neutron Bomb | 48 blocks | None: it breaks no blocks, but leaves the radiation |
+| Hydrogen Bomb | 80 blocks | 80 blocks |
+| Giant Nuke | 160 blocks | 160 blocks |
+
+The land around a crater burns, and the place stays radioactive for three days. Walls between you and the blast help.
+
+The **Nuclear Missile** is a Nuke that flies. Look at a place at least 64 blocks away (52 on Bedrock) and use it. It goes off as soon as it lands,
+and nothing can stop it.
 
 **A crater is for good.** Back up your world first, or [turn craters off](#settings). On a server, anybody who can
 craft one can set it off, so do that there if you do not trust everybody.
@@ -222,14 +285,17 @@ Both can be in one world. Nukes then leave its burned ground, which heals with t
 
 - Take an Arc Furnace or a machine down by hitting it three times. What is inside drops.
 - Hoppers do not work with them.
+- The Battle Axe does not break shields, the Compound Bow takes no enchantments, and the Katana looks as long as any sword.
 
 ## Build it yourself
 
 ```
 cd java
 ./gradlew build                  # the mod, tested in a real server: java/build/libs
+./gradlew runClientGameTest      # clicks through the weapons in a real game window
 cd ..
 node bedrock/test/simulate.mjs   # tries the Bedrock scripts
+python bedrock/test/server.py DIR  # plays it on Mojang's Bedrock server, unpacked in DIR
 python3 tools/package.py         # puts both in download
 ```
 

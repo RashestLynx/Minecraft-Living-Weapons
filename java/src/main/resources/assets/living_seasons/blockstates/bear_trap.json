@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "set=true": {
+      "model": "living_seasons:block/bear_trap"
+    },
+    "set=false": {
+      "model": "living_seasons:block/bear_trap_sprung"
+    }
+  }
+}

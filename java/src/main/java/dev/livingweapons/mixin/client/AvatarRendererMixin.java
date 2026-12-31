@@ -1,5 +1,6 @@
 package dev.livingweapons.mixin.client;
 
+import dev.livingweapons.arms.HeldLevel;
 import dev.livingweapons.gun.Gun;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -16,6 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class AvatarRendererMixin {
 	@Inject(method = "getArmPose(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;", at = @At("HEAD"), cancellable = true)
 	private static void livingWeapons$aim(Avatar who, ItemStack stack, InteractionHand hand, CallbackInfoReturnable<HumanoidModel.ArmPose> cir) {
-		if (stack.getItem() instanceof Gun) cir.setReturnValue(HumanoidModel.ArmPose.BOW_AND_ARROW);
+		if (stack.getItem() instanceof Gun || stack.getItem() instanceof HeldLevel) cir.setReturnValue(HumanoidModel.ArmPose.BOW_AND_ARROW);
 	}
 }

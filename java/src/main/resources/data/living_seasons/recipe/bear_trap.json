@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "SHS",
+    "S S"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "H": "minecraft:tripwire_hook"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bear_trap"
+  }
+}

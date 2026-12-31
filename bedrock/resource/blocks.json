@@ -243,5 +243,26 @@
   },
   "ls:periodic_table": {
     "sound": "wood"
+  },
+  "ls:land_mine": {
+    "sound": "iron"
+  },
+  "ls:remote_bomb": {
+    "sound": "cloth"
+  },
+  "ls:mini_nuke": {
+    "sound": "iron"
+  },
+  "ls:neutron_bomb": {
+    "sound": "iron"
+  },
+  "ls:giant_nuke": {
+    "sound": "iron"
+  },
+  "ls:bear_trap": {
+    "sound": "iron"
+  },
+  "ls:barbed_wire": {
+    "sound": "chain"
   }
 }

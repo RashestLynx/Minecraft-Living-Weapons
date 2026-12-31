@@ -1,5 +1,8 @@
 package dev.livingweapons;
 
+import dev.livingweapons.arms.Arms;
+import dev.livingweapons.arms.Missile;
+import dev.livingweapons.arms.Senses;
 import dev.livingweapons.block.BeamBlock;
 import dev.livingweapons.gun.Guns;
 import dev.livingweapons.gun.ReloadPayload;
@@ -32,10 +35,17 @@ public class LivingWeapons implements ModInitializer {
 		ShotPayload.register();
 		Flashlight.init();
 		Chemistry.init();
+		Arms.init();
 		ServerTickEvents.START_SERVER_TICK.register(server -> Later.tick());
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Later.clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			Later.clear();
+			Missile.clear();
+			Senses.clear();
+		});
 		ServerTickEvents.END_WORLD_TICK.register(level -> {
 			for (var player : level.players()) BeamBlock.follow(level, player);
+			Missile.tick(level);
+			Senses.tick(level);
 			Nukes.tick(level);
 			Radiation.tick(level);
 		});

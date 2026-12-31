@@ -6,10 +6,12 @@ import * as Ores from "./metals/ores.js";
 import * as Flashlight from "./flashlight.js";
 import * as Lab from "./lab/main.js";
 import * as Guns from "./guns/main.js";
+import * as Arms from "./arms/main.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry }) => {
   Storage.register(blockComponentRegistry);
   Lab.register(blockComponentRegistry, itemComponentRegistry);
+  Arms.register(blockComponentRegistry);
   Config.registerCommands(customCommandRegistry);
 });
 
@@ -28,9 +30,11 @@ world.afterEvents.worldLoad.subscribe(() => {
   Config.start();
   Flashlight.start();
   Lab.start();
+  Arms.start();
   every(Flashlight.tick);
   every(Guns.tick);
   every(Lab.tick);
+  every(Arms.tick);
 });
 
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
@@ -38,10 +42,20 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Guns.used(source, itemStack);
   Flashlight.used(source, itemStack);
   Lab.used(source, itemStack);
+  Arms.used(source, itemStack);
 });
-world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => Guns.held(source, itemStack));
-world.afterEvents.itemStopUse.subscribe(({ source }) => Guns.letGo(source));
-world.afterEvents.itemReleaseUse.subscribe(({ source }) => Guns.letGo(source));
+world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
+  Guns.held(source, itemStack);
+  Arms.held(source, itemStack);
+});
+world.afterEvents.itemStopUse.subscribe(({ source }) => {
+  Guns.letGo(source);
+  Arms.letGo(source);
+});
+world.afterEvents.itemReleaseUse.subscribe(({ source }) => {
+  Guns.letGo(source);
+  Arms.letGo(source);
+});
 world.afterEvents.playerSwingStart?.subscribe(({ player }) => Guns.swung(player));
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   if (Guns.atTable(e)) e.cancel = true;
@@ -53,13 +67,19 @@ world.afterEvents.entityContainerClosed?.subscribe(({ entity, closeSource }) => 
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Storage.struck(damagingEntity, hitEntity);
   Guns.struck(damagingEntity, hitEntity);
+  Arms.struck(damagingEntity, hitEntity);
 });
 world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   Lab.placed(player, block);
+  Arms.placed(player, block);
   Storage.placed(block);
 });
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
   Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
+  Arms.broken(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   Storage.broken(player, block, brokenBlockPermutation);
 });
-world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Ores.blownUp(block, explodedBlockPermutation));
+world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => {
+  Ores.blownUp(block, explodedBlockPermutation);
+  Arms.blownUp(block, explodedBlockPermutation);
+});

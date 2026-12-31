@@ -1,0 +1,81 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:bear_trap",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ls:set": [
+          true,
+          false
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.ls:bear_trap.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:geometry": "geometry.ls.bear_trap",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_c_dark",
+          "render_method": "opaque"
+        },
+        "c_dark": {
+          "texture": "ls_c_dark",
+          "render_method": "opaque"
+        },
+        "c_steel": {
+          "texture": "ls_c_steel",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:map_color": "#5c6470",
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          3,
+          14
+        ]
+      },
+      "minecraft:collision_box": false,
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ]
+          }
+        ]
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          4,
+          4
+        ],
+        "looping": true
+      },
+      "ls:bear_trap": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:set') == false",
+        "components": {
+          "minecraft:geometry": "geometry.ls.bear_trap_sprung"
+        }
+      }
+    ]
+  }
+}

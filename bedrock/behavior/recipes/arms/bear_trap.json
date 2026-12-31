@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bear_trap"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "SHS",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "H": {
+        "item": "minecraft:tripwire_hook"
+      }
+    },
+    "result": {
+      "item": "ls:bear_trap",
+      "count": 1
+    }
+  }
+}
