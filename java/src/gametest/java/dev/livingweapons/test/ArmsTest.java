@@ -69,14 +69,22 @@ public class ArmsTest {
 		return at;
 	}
 
-	/** Once and no more: the game may run a step twice when that step plans another one. */
+	private record Step(long at, Runnable run) {
+	}
+
+	private static final java.util.Map<GameTestHelper, List<Step>> STEPS = new java.util.WeakHashMap<>();
+
+	/** A list of its own: the game's trips over itself when a step plans another one. */
 	static void later(GameTestHelper h, int ticks, Runnable run) {
-		boolean[] done = {false};
-		h.runAfterDelay(ticks, () -> {
-			if (done[0]) return;
-			done[0] = true;
-			run.run();
+		List<Step> steps = STEPS.computeIfAbsent(h, k -> {
+			h.onEachTick(() -> {
+				List<Step> due = STEPS.get(h).stream().filter(s -> s.at <= h.getTick()).toList();
+				STEPS.get(h).removeAll(due);
+				due.forEach(s -> s.run.run());
+			});
+			return new ArrayList<>();
 		});
+		steps.add(new Step(h.getTick() + ticks, run));
 	}
 
 	/** Wakes the land there first: whatever lives in land that is still loading cannot be found. */

@@ -87,7 +87,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 600);
+			BlockPos at = ArmsTest.place(level, h, 2600);
 			ServerPlayer p = player(level, at, 0, 0), other = player(level, at.offset(6, 0, 0), 90, 0);
 			ItemStack s = give(p, Arms.TASER, 1);
 			Mob husk = awakeMob(level, EntityType.HUSK, at(at, 0, 4));
@@ -128,7 +128,7 @@ public class GearTest {
 				other.discard();
 				c.done(h);
 			});
-		}, 600);
+		}, 2600);
 	}
 
 	@GameTest(maxTicks = 400)
@@ -136,7 +136,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 700);
+			BlockPos at = ArmsTest.place(level, h, 2700);
 			ServerPlayer p = player(level, at, 0, 5);
 			Mob cow = awakeMob(level, EntityType.COW, at(at, 0, 6));
 			ItemStack gun = give(p, Arms.TRANQUILIZER_GUN, 1);
@@ -166,7 +166,7 @@ public class GearTest {
 					});
 				});
 			});
-		}, 700);
+		}, 2700);
 	}
 
 	@GameTest(maxTicks = 300)
@@ -174,7 +174,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 800);
+			BlockPos at = ArmsTest.place(level, h, 2800);
 			ServerPlayer p = player(level, at, 0, 0);
 			ItemStack ours = new ItemStack(Arms.TACTICAL_CROSSBOW), theirs = new ItemStack(Items.CROSSBOW);
 			int a = CrossbowItem.getChargeDuration(ours, p), b = CrossbowItem.getChargeDuration(theirs, p);
@@ -203,7 +203,7 @@ public class GearTest {
 			c.check(Guns.join(List.of(scoped)).is(Arms.TACTICAL_CROSSBOW) && Guns.leftover(List.of(scoped)).size() == 1, "and it comes off again", "");
 			p.discard();
 			c.done(h);
-		}, 800);
+		}, 2800);
 	}
 
 	@GameTest(maxTicks = 500)
@@ -211,7 +211,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 900);
+			BlockPos at = ArmsTest.place(level, h, 2900);
 			ServerPlayer p = player(level, at.offset(0, 0, -8), 0, 0);
 			BlockPos snare = at.offset(-6, 0, 0), rabbit = at.offset(-2, 0, 0), fall = at.offset(2, 0, 0), stakes = at.offset(6, 0, 0), snare2 = at.offset(-6, 0, 6);
 			level.setBlockAndUpdate(snare, Arms.SNARE.defaultBlockState());
@@ -278,7 +278,7 @@ public class GearTest {
 					c.done(h);
 				});
 			});
-		}, 900);
+		}, 2900);
 	}
 
 	private static <T extends LivingEntity> T touch(ServerLevel level, BlockPos pos, T who) {
@@ -291,7 +291,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 1000);
+			BlockPos at = ArmsTest.place(level, h, 3000);
 			ServerPlayer p = player(level, at.offset(0, 0, -8), 0, 0);
 			BlockPos clay = at.offset(-5, 0, 0);
 			level.setBlockAndUpdate(clay, Arms.CLAYMORE.defaultBlockState().setValue(Claymore.FACING, Direction.SOUTH));
@@ -358,7 +358,7 @@ public class GearTest {
 				p.discard();
 				c.done(h);
 			});
-		}, 1000);
+		}, 3000);
 	}
 
 	@GameTest(maxTicks = 300)
@@ -366,7 +366,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 1100);
+			BlockPos at = ArmsTest.place(level, h, 3100);
 			ServerPlayer p = player(level, at, 0, 0);
 			LivingEntity husk = ArmsTest.mob(level, EntityType.HUSK, at(at, 0, 1.6));
 			float bare = Gear.bullet(husk, 10);
@@ -420,7 +420,7 @@ public class GearTest {
 					});
 				});
 			});
-		}, 1100);
+		}, 3100);
 	}
 
 	@GameTest(maxTicks = 500)
@@ -428,7 +428,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 1200), mg = at.offset(-7, 0, -7), sniper = at.offset(7, 0, -7);
+			BlockPos at = ArmsTest.place(level, h, 3200), mg = at.offset(-7, 0, -7), sniper = at.offset(7, 0, -7);
 			ServerPlayer p = player(level, at.offset(0, 0, -3), 0, 0);
 			for (var e : java.util.Map.of(mg, Arms.MACHINE_GUN_TURRET, sniper, Arms.SNIPER_TURRET).entrySet()) {
 				level.setBlockAndUpdate(e.getKey(), e.getValue().defaultBlockState());
@@ -467,7 +467,7 @@ public class GearTest {
 					});
 				});
 			});
-		}, 1200);
+		}, 3200);
 	}
 
 	@GameTest(maxTicks = 400)
@@ -475,7 +475,7 @@ public class GearTest {
 		ArmsTest.awake(h, () -> {
 			ArmsTest.Claims c = claims();
 			ServerLevel level = h.getLevel();
-			BlockPos at = ArmsTest.place(level, h, 1300);
+			BlockPos at = ArmsTest.place(level, h, 3300);
 			ServerPlayer p = player(level, at.offset(0, 0, -5), 0, -30);
 			for (int x = -2; x <= 2; x++) for (int y = 0; y < 7; y++) level.setBlockAndUpdate(at.offset(x, y, 3), Blocks.STONE.defaultBlockState());
 			ItemStack hook = give(p, Arms.GRAPPLING_HOOK, 1);
@@ -525,6 +525,6 @@ public class GearTest {
 					c.done(h);
 				});
 			});
-		}, 1300);
+		}, 3300);
 	}
 }

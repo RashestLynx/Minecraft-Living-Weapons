@@ -1,4 +1,4 @@
-import { world, system, InputPermissionCategory } from "@minecraft/server";
+import { world, system, InputPermissionCategory, MolangVariableMap } from "@minecraft/server";
 import { BODIES } from "./bodies.js";
 import { say } from "./hands.js";
 
@@ -108,13 +108,21 @@ export function tick() {
   }
 }
 
+/** One spark. It has to be told where it flies, or nobody sees it. */
+export function flash(dim, at, way) {
+  try {
+    const m = new MolangVariableMap();
+    m.setVector3("variable.direction", way);
+    dim.spawnParticle("minecraft:electric_spark_particle", at, m);
+  } catch (x) {
+    // Outside the loaded world.
+  }
+}
+
 export function spark(e, n) {
   for (let i = 0; i < n; i++) {
-    try {
-      e.dimension.spawnParticle("minecraft:electric_spark_particle", { x: e.location.x + Math.random() - 0.5, y: e.location.y + 0.2 + Math.random() * 0.3, z: e.location.z + Math.random() - 0.5 });
-    } catch (x) {
-      // Outside the loaded world.
-    }
+    const x = Math.random() - 0.5, z = Math.random() - 0.5;
+    flash(e.dimension, { x: e.location.x + x, y: e.location.y + 0.2 + Math.random() * 0.3, z: e.location.z + z }, { x, y: 1, z });
   }
 }
 

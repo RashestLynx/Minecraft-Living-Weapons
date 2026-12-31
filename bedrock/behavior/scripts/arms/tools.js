@@ -101,13 +101,7 @@ function tase(p) {
   const stop = Bombs.wall(dim, eye, add(eye, look, RANGE)), far = stop ? Math.hypot(stop.x - eye.x, stop.y - eye.y, stop.z - eye.z) : RANGE;
   const hit = dim.getEntitiesFromRay(eye, look, { maxDistance: Math.max(0.1, far) }).filter((h) => h.entity.id !== p.id && h.distance <= far && h.entity.getComponent("minecraft:health") && !Bombs.isOurs(h.entity) && Bombs.mayHurt(p, h.entity)).sort((a, b) => a.distance - b.distance)[0];
   dim.playSound("firework.blast", eye, { volume: 0.8, pitch: 1.8 });
-  for (let d = 0.8, n = hit?.distance ?? far; d < n; d += 0.4) {
-    try {
-      dim.spawnParticle("minecraft:electric_spark_particle", { ...add(eye, look, d), y: eye.y + look.y * d - 0.2 });
-    } catch (e) {
-      // Outside the loaded world.
-    }
-  }
+  for (let d = 0.8, n = hit?.distance ?? far; d < n; d += 0.4) Down.flash(dim, { ...add(eye, look, d), y: eye.y + look.y * d - 0.2 }, look);
   if (hit) shock(p, hit.entity);
 }
 
