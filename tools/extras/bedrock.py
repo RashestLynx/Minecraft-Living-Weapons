@@ -4,7 +4,7 @@ from math import asin, atan2, cos, degrees, radians, sin
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import art, data as D
+import art, art3, data as D
 from java import GRIP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -98,6 +98,7 @@ HOLD = {'minecraft:use_modifiers': {'use_duration': 3600, 'movement_modifier': 1
 ITEMS = dict(
     combat_knife=melee(5, 0, 800, 'ls:steel_ingot'), machete=melee(6, 0, 900, 'ls:steel_ingot', dig=LEAVES), katana=melee(9, .6, 1400, 'ls:chromoly_steel_ingot', reach=4.5),
     battle_axe=melee(12, 1.25, 1100, 'ls:steel_ingot', 'axe', dig=WOOD(7)), war_hammer=melee(11, 1.25, 1600, 'ls:tungsten_steel_ingot'), spiked_bat=melee(7, .7, 350, 'minecraft:iron_nugget'),
+    longsword=melee(8, .7, 900, 'ls:steel_ingot', reach=4), flanged_mace=melee(8, .9, 1000, 'ls:steel_ingot'), halberd=melee(9, 1.2, 900, 'ls:steel_ingot', 'axe', reach=5, dig=WOOD(6)),
     chainsaw={**melee(8, .6, 1500, 'ls:steel_ingot', 'axe', dig=WOOD(14))}, throwing_knife={'minecraft:max_stack_size': 16, 'minecraft:hand_equipped': True},
     compound_bow={'minecraft:max_stack_size': 1, 'minecraft:hand_equipped': True, 'minecraft:durability': {'max_durability': 900}, 'minecraft:repairable': {'repair_items': [{'items': ['ls:duralumin_ingot'], 'repair_amount': 'query.max_durability * 0.25'}]},
         'minecraft:use_modifiers': {'use_duration': 3600, 'movement_modifier': .35}, 'minecraft:use_animation': {'value': 'bow'}},
@@ -251,7 +252,7 @@ def main():
         have = [l for l in s.splitlines() if l.split('=')[0] not in lang]
         open(p, 'w', encoding='utf8', newline='').write(nl.join(have + [f'{k}={v}' for k, v in lang.items()]) + nl)
     # the book
-    OTHER = dict(battle_axe='Slow, and hits hard', smoke_grenade='Mobs in the smoke or after somebody in it stop where they are', nuclear_missile='Look at a place at least 52 blocks away and use it', barbed_wire=D.TIPS['barbed_wire'],
+    OTHER = dict(battle_axe='Slow, and hits hard', halberd='Slow, but reaches the furthest', smoke_grenade='Mobs in the smoke or after somebody in it stop where they are', nuclear_missile='Look at a place at least 52 blocks away and use it', barbed_wire=D.TIPS['barbed_wire'],
         **{n: f'{r * 9} slots. Use it to set it down, use it again to open it, hit it to take it along. Empty it before you make a bigger one of it' for n, r in ROWS.items()})
     OTHER.update(New.TIPS)
     BIG = ['mini_nuke', 'neutron_bomb', 'giant_nuke', 'nuclear_missile']

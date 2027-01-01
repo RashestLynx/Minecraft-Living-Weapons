@@ -150,10 +150,15 @@ export function tick() {
   Bags.tick();
 }
 
-/** The hammer throws back everything around the one it hits. */
+/** The hammer throws back everything around the one it hits. The mace dazes that one. */
 export function struck(p, target) {
   if (Bags.struck(p, target)) return;
-  if (p?.typeId !== "minecraft:player" || !target?.isValid || hand(p)?.typeId !== "ls:war_hammer") return;
+  const held = p?.typeId === "minecraft:player" && target?.isValid && hand(p)?.typeId;
+  if (held === "ls:flanged_mace" && target.getComponent("minecraft:health") && Bombs.mayHurt(p, target)) {
+    target.addEffect("slowness", 50, { amplifier: 1 });
+    target.addEffect("weakness", 50);
+  }
+  if (held !== "ls:war_hammer") return;
   const h = of(p), from = p.location, at = target.location;
   if (system.currentTick < (h.swing ?? 0)) return;
   h.swing = system.currentTick + 20;

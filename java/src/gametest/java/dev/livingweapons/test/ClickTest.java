@@ -137,7 +137,7 @@ public class ClickTest implements FabricClientGameTest {
 			in.holdMouseFor(RIGHT, 25);
 			check(cowHurt(40) && ask(p -> p.getInventory().getItem(9).getCount()) == 4, "compound bow draws and hits");
 
-			for (String n : new String[]{"combat_knife", "machete", "katana", "battle_axe", "war_hammer", "spiked_bat", "chainsaw"}) {
+			for (String n : new String[]{"combat_knife", "machete", "katana", "battle_axe", "war_hammer", "spiked_bat", "longsword", "flanged_mace", "halberd", "chainsaw"}) {
 				fresh(n, ItemStack.EMPTY, 15);
 				cow(-1.5);
 				in.pressMouse(LEFT);

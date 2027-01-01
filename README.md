@@ -1,6 +1,6 @@
 # Living Weapons
 
-30 guns with 11 attachments, 16 hand weapons and launchers, bombs, traps, turrets, armor against bullets, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
+30 guns with 11 attachments, 19 hand weapons and launchers, bombs, traps, turrets, armor against bullets, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
 Bedrock. It works by itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and
 [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod).
 
@@ -24,6 +24,8 @@ Packs. No experiments needed.
 
 **Coming from Living Seasons 1?** These weapons used to be part of it. Back up your world, then add this mod together with Living Seasons 2.
 Do not use it with a Living Seasons older than 2.0.0.
+
+**Do not use it together with the Stone Age Mod.** That mod has these weapons built in already.
 
 ## Controls
 
@@ -151,18 +153,23 @@ Not every gun takes every attachment. The Gun Handbook says which ones fit.
 | Battle Axe | 12 | Slow. On Java it breaks shields |
 | War Hammer | 11 | Slow. Throws back everything around the one it hits |
 | Spiked Bat | 7 | Knocks hard |
+| Longsword | 8 | Reaches a block further than a sword |
+| Flanged Mace | 8 | Dazes whoever it hits: slow and weak for two and a half seconds |
+| Halberd | 9 | Slow. Reaches two blocks further, the furthest of all. On Java it breaks shields |
 | Throwing Knife | 5 | Throw it, then pick it up again |
 | Compound Bow | | Its arrows fly half as fast again as a bow's |
 | Rocket Launcher | | Shoots Rockets. A big explosion where they land |
 | Grenade Launcher | | Shoots Hand Grenades, which then go off where they hit |
 | Flamethrower | | Sets everything ahead on fire. One blaze powder lasts two seconds |
-| Chainsaw | 8 | Fells a whole tree. Sneak to cut only one log. It leaves alone what somebody built |
+| Chainsaw | 8 | Fells a whole tree, the giant ones too. Sneak to cut only one log. It leaves alone what somebody built |
 | Tactical Crossbow | | Loads in half the time and shoots half as hard again as a crossbow. The Gunsmith Table puts a sight on it |
 | Taser | 1 | Whoever it hits falls down, twitches and can neither move nor hit for 4 seconds. Reaches 8 blocks. A battery lasts 10 shots |
 | Tranquilizer Gun | | Shoots Tranquilizer Darts. Mobs lie down and sleep for 30 seconds, or until something hurts them. Players get dizzy and slow |
 | Bola | | Ties the legs together: 8 seconds for mobs, 3 for players and big ones |
 
 ![Traps, turrets and gear](docs/gear.png)
+
+The Longsword, Flanged Mace and Halberd come from the Stone Age Mod.
 
 The launchers, the flamethrower, the rockets, the taser, the turrets and other things out of metal are made at the Gunsmith Table and are in the **Gun Handbook**, the rest at a crafting table.
 
@@ -324,9 +331,9 @@ Both can be in one world. Nukes then leave its burned ground, which heals with t
 
 - Take an Arc Furnace or a machine down by hitting it three times. What is inside drops.
 - Hoppers do not work with them.
-- The things that are new in 1.2.0 were tested on Mojang's Bedrock server, which shows no picture. How they look has only been checked on Java so far.
+- The things that are new since 1.2.0 were tested on Mojang's Bedrock server, which shows no picture. How they look has only been checked on Java so far.
 - The Riot Shield works while you sneak. The Ammo Box opens a menu: put everything in, or take one kind out.
-- The Battle Axe does not break shields, the Compound Bow takes no enchantments, and the Katana looks as long as any sword.
+- The Battle Axe and the Halberd do not break shields, the Compound Bow takes no enchantments, and the Katana looks as long as any sword.
 
 ## Build it yourself
 

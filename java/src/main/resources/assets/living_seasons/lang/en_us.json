@@ -728,5 +728,11 @@
   "living_seasons.ammo_box.holds": "%s: %s",
   "living_seasons.parachute.open": "Sneak to let go",
   "death.attack.living_seasons.shock": "%1$s was shocked",
-  "death.attack.living_seasons.shock.player": "%1$s was shocked by %2$s"
+  "death.attack.living_seasons.shock.player": "%1$s was shocked by %2$s",
+  "item.living_seasons.longsword": "Longsword",
+  "item.living_seasons.flanged_mace": "Flanged Mace",
+  "item.living_seasons.halberd": "Halberd",
+  "living_seasons.tip.longsword": "Reaches a block further than a sword",
+  "living_seasons.tip.flanged_mace": "Dazes whoever it hits",
+  "living_seasons.tip.halberd": "Slow, but reaches the furthest, and breaks shields"
 }

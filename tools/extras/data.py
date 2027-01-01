@@ -1,13 +1,13 @@
 """Names, recipes and shapes of the hand weapons, bombs and bags, for both games."""
 
-NAMES = dict(combat_knife='Combat Knife', machete='Machete', katana='Katana', battle_axe='Battle Axe', war_hammer='War Hammer', spiked_bat='Spiked Bat', throwing_knife='Throwing Knife', compound_bow='Compound Bow',
+NAMES = dict(combat_knife='Combat Knife', machete='Machete', katana='Katana', battle_axe='Battle Axe', war_hammer='War Hammer', spiked_bat='Spiked Bat', longsword='Longsword', flanged_mace='Flanged Mace', halberd='Halberd', throwing_knife='Throwing Knife', compound_bow='Compound Bow',
     rocket_launcher='Rocket Launcher', grenade_launcher='Grenade Launcher', flamethrower='Flamethrower', chainsaw='Chainsaw', rocket='Rocket',
     dynamite='Dynamite', hand_grenade='Hand Grenade', smoke_grenade='Smoke Grenade', flashbang='Flashbang', fire_bottle='Fire Bottle', sticky_bomb='Sticky Bomb', detonator='Detonator', nuclear_missile='Nuclear Missile',
     book_bag='Book Bag', big_book_bag='Big Book Bag', hiking_backpack='Hiking Backpack', army_backpack='Army Backpack')
 BLOCK_NAMES = dict(land_mine='Land Mine', remote_bomb='Remote Bomb', mini_nuke='Mini Nuke', neutron_bomb='Neutron Bomb', giant_nuke='Giant Nuke', bear_trap='Bear Trap', barbed_wire='Barbed Wire')
 
 # What it does, shown when you point at it.
-TIPS = dict(combat_knife='Stabs fast', machete='Cuts leaves, vines and webs at once', katana='Reaches further than a sword', battle_axe='Slow, and breaks shields', war_hammer='Knocks back everything around', spiked_bat='Knocks hard',
+TIPS = dict(combat_knife='Stabs fast', machete='Cuts leaves, vines and webs at once', katana='Reaches further than a sword', battle_axe='Slow, and breaks shields', war_hammer='Knocks back everything around', spiked_bat='Knocks hard', longsword='Reaches a block further than a sword', flanged_mace='Dazes whoever it hits', halberd='Slow, but reaches the furthest, and breaks shields',
     throwing_knife='Throw it, then pick it up again', compound_bow='Shoots further and straighter than a bow', rocket_launcher='Needs a Rocket', grenade_launcher='Shoots Hand Grenades', flamethrower='Hold to spray fire. Burns Blaze Powder',
     chainsaw='Fells a whole tree. Sneak to cut one log', rocket='For the Rocket Launcher', dynamite='Goes off where it lands', hand_grenade='Goes off after 4 seconds', smoke_grenade='Mobs lose sight of you in the smoke', flashbang='Blinds and slows whoever sees it',
     fire_bottle='Burns where it breaks', sticky_bomb='Sticks to what it hits, goes off after 4 seconds', detonator='Sets off your Remote Bombs', nuclear_missile='Look at a place at least 64 blocks away and use it',
@@ -26,6 +26,9 @@ SHAPED = dict(
     battle_axe=(['SPS', 'SPS', ' P '], dict(S=S, P=P), 1, 'table'),
     war_hammer=(['WWW', 'WPW', ' P '], dict(W=W, P=P), 1, 'table'),
     spiked_bat=(['NPN', 'NPN', ' P '], dict(N=mc('iron_nugget'), P=P), 1, 'table'),
+    longsword=([' S ', ' S ', 'SLS'], dict(S=S, L=L), 1, 'table'),
+    flanged_mace=(['SSS', ' S ', ' L '], dict(S=S, L=L), 1, 'table'),
+    halberd=([' SS', ' PS', 'P  '], dict(S=S, P=P), 1, 'table'),
     throwing_knife=([' S', 'S '], dict(S=S), 4, 'table'),
     compound_bow=([' DT', 'D T', ' DT'], dict(D=D, T=STR), 1, 'table'),
     chainsaw=(['SP ', 'CSS'], dict(S=S, P=mc('piston'), C=mc('coal')), 1, 'table'),

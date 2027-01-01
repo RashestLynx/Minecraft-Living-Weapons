@@ -877,6 +877,15 @@
     },
     "ls_grapple_claw": {
       "textures": "textures/items/arms/grapple_claw"
+    },
+    "ls_longsword": {
+      "textures": "textures/items/arms/longsword"
+    },
+    "ls_flanged_mace": {
+      "textures": "textures/items/arms/flanged_mace"
+    },
+    "ls_halberd": {
+      "textures": "textures/items/arms/halberd"
     }
   }
 }

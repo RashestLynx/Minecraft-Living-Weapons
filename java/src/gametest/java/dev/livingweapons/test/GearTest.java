@@ -23,6 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -279,6 +280,36 @@ public class GearTest {
 				});
 			});
 		}, 2900);
+	}
+
+	/** Trees as the world grows them, with a trunk four logs thick. */
+	@GameTest(maxTicks = 300)
+	public void thickTrees(GameTestHelper h) {
+		ArmsTest.awake(h, () -> {
+			ArmsTest.Claims c = claims();
+			ServerLevel level = h.getLevel();
+			var features = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE);
+			for (var kind : List.of(net.minecraft.data.worldgen.features.TreeFeatures.MEGA_SPRUCE, net.minecraft.data.worldgen.features.TreeFeatures.MEGA_JUNGLE_TREE, net.minecraft.data.worldgen.features.TreeFeatures.DARK_OAK)) for (int seed = 1; seed <= 4; seed++) {
+				BlockPos at = ArmsTest.place(level, h, 3500);
+				for (BlockPos q : BlockPos.betweenClosed(at.offset(-20, 0, -20), at.offset(20, 50, 20))) if (!level.getBlockState(q).isAir()) level.setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+				for (BlockPos q : BlockPos.betweenClosed(at.offset(-9, -1, -9), at.offset(9, -1, 9))) level.setBlockAndUpdate(q, Blocks.DIRT.defaultBlockState());
+				boolean grew = features.getOrThrow(kind).value().place(level, level.getChunkSource().getGenerator(), net.minecraft.util.RandomSource.create(seed), at);
+				int before = logs(level, at);
+				ServerPlayer p = player(level, at.offset(0, 0, -3), 0, 0);
+				ItemStack saw = ArmsTest.give(p, Arms.CHAINSAW, 1);
+				var log = level.getBlockState(at);
+				level.removeBlock(at, false);
+				saw.getItem().mineBlock(saw, level, log, at, p);
+				c.check(grew && before > 20 && logs(level, at) == 0, "chainsaw fells all of a " + kind.identifier().getPath(), before + " logs, " + logs(level, at) + " left");
+				p.discard();
+				clear(level, at);
+			}
+			c.done(h);
+		}, 3500);
+	}
+
+	private static int logs(ServerLevel level, BlockPos at) {
+		return (int) BlockPos.betweenClosedStream(at.offset(-20, 0, -20), at.offset(20, 50, 20)).filter(q -> level.getBlockState(q).is(net.minecraft.tags.BlockTags.LOGS)).count();
 	}
 
 	private static <T extends LivingEntity> T touch(ServerLevel level, BlockPos pos, T who) {

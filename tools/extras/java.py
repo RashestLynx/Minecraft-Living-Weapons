@@ -3,7 +3,7 @@ import json, math, os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import art, art2, data as D
+import art, art2, art3, data as D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = ROOT + '/java/src/main/resources/'
@@ -67,7 +67,7 @@ def level(box, grip, size=1.25, N=80, gui=True):
     return o
 
 
-SIZE = dict(combat_knife=(.8, 3.6), machete=(1.1, 4.8), katana=(1.5, 5.4), battle_axe=(1.35, 5), war_hammer=(1.3, 5), spiked_bat=(1.2, 5.6), throwing_knife=(.75, 3.4), nuclear_missile=(1.5, 1), rocket=(1, 2))
+SIZE = dict(combat_knife=(.8, 3.6), machete=(1.1, 4.8), katana=(1.5, 5.4), battle_axe=(1.35, 5), war_hammer=(1.3, 5), spiked_bat=(1.2, 5.6), longsword=(1.5, 5.3), flanged_mace=(1.2, 5), halberd=(1.75, 5.6), throwing_knife=(.75, 3.4), nuclear_missile=(1.5, 1), rocket=(1, 2))
 GRIP = dict(rocket_launcher=(32, 37), grenade_launcher=(19, 35), flamethrower=(23, 34), chainsaw=(6, 35), tranquilizer_gun=(20, 35))
 
 

@@ -79,6 +79,9 @@ public final class Arms {
 	public static final Item BATTLE_AXE = item("battle_axe", Item::new, melee(12, 0.8, 1100, Metals.of("steel")).component(DataComponents.TOOL, wood(7)).component(DataComponents.WEAPON, new Weapon(1, Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS)));
 	public static final Item WAR_HAMMER = item("war_hammer", WarHammer::new, melee(11, 0.8, 1600, Metals.of("tungsten_steel"), 0, 1));
 	public static final Item SPIKED_BAT = item("spiked_bat", Item::new, melee(7, 1.4, 350, Items.IRON_NUGGET, 0, 0.5));
+	public static final Item LONGSWORD = item("longsword", Item::new, melee(8, 1.4, 900, Metals.of("steel"), 1, 0));
+	public static final Item FLANGED_MACE = item("flanged_mace", FlangedMace::new, melee(8, 1.1, 1000, Metals.of("steel")));
+	public static final Item HALBERD = item("halberd", Item::new, melee(9, 0.85, 900, Metals.of("steel"), 2, 0).component(DataComponents.TOOL, wood(6)).component(DataComponents.WEAPON, new Weapon(1, Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS)));
 	public static final Item THROWING_KNIFE = item("throwing_knife", ThrownKnife.Knife::new, new Item.Properties().stacksTo(16));
 	public static final Item COMPOUND_BOW = item("compound_bow", CompoundBow::new, new Item.Properties().durability(900).enchantable(1).repairable(Metals.of("duralumin")));
 	public static final Item CHAINSAW = item("chainsaw", Chainsaw::new, melee(8, 1.6, 1500, Metals.of("steel")).component(DataComponents.TOOL, wood(14)));

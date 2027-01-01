@@ -129,9 +129,10 @@ const parts = {
     }
   },
   async swinging() {
-    for (const [n, want] of [["combat_knife", 5], ["machete", 6], ["katana", 9], ["battle_axe", 12], ["war_hammer", 11], ["spiked_bat", 7], ["chainsaw", 8]]) {
+    for (const [n, want] of [["combat_knife", 5], ["machete", 6], ["katana", 9], ["battle_axe", 12], ["war_hammer", 11], ["spiked_bat", 7], ["longsword", 8], ["flanged_mace", 8], ["halberd", 9], ["chainsaw", 8]]) {
       await wait(30); await fresh(["ls:" + n]); const z = stand(32.8, "minecraft:iron_golem"); await aim({ x: 40.5, y: Y + 1.3, z: 32.8 }); const a = p.attackEntity(z); await wait(3); const d = 100 - hp(z);
       ok(d >= want && d <= want + 2, `${n} hits for ${d}, wanted ${want} (${a})`);
+      if (n === "flanged_mace") ok(z.getEffect("slowness") && z.getEffect("weakness"), "a mace dazes whoever it hits"); else ok(!z.getEffect("weakness"), `${n} does not`);
     }
     await fresh(["ls:war_hammer"]); const a = dim.spawnEntity("minecraft:cow", { x: 40.5, y: Y, z: 32.5 }), b = dim.spawnEntity("minecraft:cow", { x: 42, y: Y, z: 33.5 }); await wait(5); const z0 = b.isValid ? { ...b.location } : null; p.attackEntity(a); await wait(12);
     ok(b.isValid && Math.hypot(b.location.x - z0.x, b.location.z - z0.z) > 1, "war hammer throws back who stands near");
@@ -145,6 +146,16 @@ const parts = {
     for (const [id, up, z] of [["grappling_hook", 8, 30.5], ["grappling_hook", 1.6, 31.2], ["grappling_hook", 6, 35.5], ["bola", 5, 33.5], ["bola", 2, 34.1], ["sticky_bomb", 2, 30.5], ["sticky_bomb", 4, 34.5], ["sticky_bomb", 6, 35.8], ["throwing_knife", 5, 33.5], ["throwing_knife", 2, 31.7]]) {
       await fresh(["ls:" + id, 2]); fill([34, Y, 38], [47, Y + 12, 38], "obsidian"); p.teleport({ x: 40.5, y: Y, z }); await wait(5); await aim({ x: 40.5, y: Y + up, z: 38 }); seen.length = 0; await use(); await until(() => seen.length, 30); const l = seen[0]; ok(l && l.z > 37.4 && l.z < 38.1, `${id} stops at the wall (${l && [l.y - Y, l.z].map((n) => n.toFixed(1))})`); }
     for (const [id, ammo] of [["tranquilizer_gun", "tranquilizer_dart"], ["rocket_launcher", "rocket"]]) { await fresh(["ls:" + id], ["ls:" + ammo, 2]); fill([34, Y, 38], [47, Y + 12, 38], "obsidian"); const c = stand(40.2); await aim({ x: 40.5, y: Y + 0.9, z: 40 }); await use(); await wait(30); ok(c.getEffect("slowness")?.amplifier === 20 && block(40, Y, 38).typeId === "minecraft:obsidian", `${id} does not reach a cow behind it`); }
+  },
+  /** Trees with a trunk four logs thick, as the world grows them. */
+  async thick() {
+    const logs = () => { let n = 0; for (let x = 22; x <= 58; x++) for (let z = 22; z <= 58; z++) for (let y = 0; y < 23; y++) if (/_log$/.test(block(x, Y + y, z)?.typeId ?? "")) n++; return n; };
+    for (const wood of ["spruce", "jungle", "dark_oak"]) {
+      await fresh(["ls:chainsaw"]); fill([30, Y - 1, 30], [50, Y - 1, 50], "dirt"); const all = []; for (const [x, z] of [[40, 34], [41, 34], [40, 35], [41, 35]]) { block(x, Y, z).setType("minecraft:" + wood + "_sapling"); all.push([x, z]); }
+      let grew = false; for (let i = 0; i < 60 && !grew; i++) { bag().setItem(1, new ItemStack("minecraft:bone_meal", 64)); p.useItemInSlotOnBlock(1, { x: 40, y: Y, z: 34 }, "Up", { x: 0.5, y: 0.5, z: 0.5 }); await wait(2); p.stopUsingItem(); await wait(2); grew = /_log$/.test(block(40, Y, 34).typeId); }
+      const n = logs(), thick = all.every(([x, z]) => /_log$/.test(block(x, Y, z).typeId)); if (!ok(grew && thick, `${wood} grows thick (${n} logs, ${block(40, Y, 34).typeId})`)) continue;
+      p.selectedSlotIndex = 0; p.teleport({ x: 40.5, y: Y, z: 31.5 }); await aim({ x: 40.5, y: Y + 0.5, z: 34 }); p.breakBlock({ x: 40, y: Y, z: 34 }, "North"); await until(() => block(41, Y, 35).isAir, 60); await wait(5); p.stopBreakingBlock?.(); ok(logs() === 0, `chainsaw fells all of it (${logs()} left)`);
+    }
   },
   async taser() {
     await fresh(["ls:taser"], ["ls:battery", 2]); const z = mob("zombie", 40.5, 34.5), other = spawnSimulatedPlayer({ dimension: dim, x: 46.5, y: Y, z: 30.5 }, "Other", "Survival"); await wait(10);

@@ -92,7 +92,7 @@ public class GearClickTest extends ClickTest {
 		cow(6);
 		in.pressMouse(RIGHT);
 		check(cowHurt(30), "and shoots");
-		for (String n : new String[]{"taser", "tranquilizer_gun", "tactical_crossbow", "riot_shield", "bola", "grappling_hook", "mortar", "sniper_turret", "machine_gun_turret"}) {
+		for (String n : new String[]{"taser", "tranquilizer_gun", "tactical_crossbow", "longsword", "flanged_mace", "halberd", "riot_shield", "bola", "grappling_hook", "mortar", "sniper_turret", "machine_gun_turret"}) {
 			fresh(n, ItemStack.EMPTY, 0);
 			c.takeScreenshot("gear_hand_" + n);
 			camera(CameraType.THIRD_PERSON_FRONT);

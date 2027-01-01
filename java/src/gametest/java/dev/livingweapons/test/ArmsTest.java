@@ -162,7 +162,7 @@ public class ArmsTest {
 			if (hits != 1 || out.getCount() != many.getOrDefault(name, 1) || out.getItem() != Arms.ITEMS.get(name)) c.check(false, name + " is made", hits + " " + out);
 			made.add(name);
 		}
-		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 54, "all 54 can be made, each in one way only", made.size());
+		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 57, "all 57 can be made, each in one way only", made.size());
 		c.done(helper);
 	}
 
@@ -183,6 +183,9 @@ public class ArmsTest {
 		say.put(Arms.BATTLE_AXE, new double[]{12, 0.8, 3});
 		say.put(Arms.WAR_HAMMER, new double[]{11, 0.8, 3});
 		say.put(Arms.SPIKED_BAT, new double[]{7, 1.4, 3});
+		say.put(Arms.LONGSWORD, new double[]{8, 1.4, 4});
+		say.put(Arms.FLANGED_MACE, new double[]{8, 1.1, 3});
+		say.put(Arms.HALBERD, new double[]{9, 0.85, 5});
 		say.put(Arms.CHAINSAW, new double[]{8, 1.6, 3});
 		say.forEach((i, v) -> {
 			ItemStack s = new ItemStack(i);
@@ -191,7 +194,14 @@ public class ArmsTest {
 		});
 		ItemStack machete = new ItemStack(Arms.MACHETE);
 		c.check(machete.getDestroySpeed(Blocks.OAK_LEAVES.defaultBlockState()) >= 30 && machete.getDestroySpeed(Blocks.VINE.defaultBlockState()) >= 30 && machete.getDestroySpeed(Blocks.COBWEB.defaultBlockState()) > 100 && machete.getDestroySpeed(Blocks.STONE.defaultBlockState()) == 1, "a machete cuts leaves, vines and webs at once, not stone", "");
-		c.check(new ItemStack(Arms.BATTLE_AXE).get(DataComponents.WEAPON).disableBlockingForSeconds() == 5 && new ItemStack(Arms.KATANA).get(DataComponents.WEAPON).disableBlockingForSeconds() == 0, "only the axe breaks shields", "");
+		c.check(new ItemStack(Arms.BATTLE_AXE).get(DataComponents.WEAPON).disableBlockingForSeconds() == 5 && new ItemStack(Arms.HALBERD).get(DataComponents.WEAPON).disableBlockingForSeconds() == 5 && new ItemStack(Arms.LONGSWORD).get(DataComponents.WEAPON).disableBlockingForSeconds() == 0 && new ItemStack(Arms.KATANA).get(DataComponents.WEAPON).disableBlockingForSeconds() == 0, "only the axes break shields", "");
+		// The mace
+		LivingEntity dazed = mob(level, EntityType.COW, at.getBottomCenter().add(3, 0, 5));
+		ItemStack mace = give(p, Arms.FLANGED_MACE, 1);
+		mace.getItem().hurtEnemy(mace, dazed, p);
+		c.check(dazed.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS) && dazed.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "a mace dazes whoever it hits", dazed.getActiveEffects());
+		dazed.discard();
+		c.check(new ItemStack(Arms.LONGSWORD).is(net.minecraft.tags.ItemTags.SWORDS) && new ItemStack(Arms.HALBERD).is(net.minecraft.tags.ItemTags.AXES) && mace.is(net.minecraft.tags.ItemTags.SHARP_WEAPON_ENCHANTABLE), "they take enchantments", "");
 		// The hammer
 		LivingEntity hit = mob(level, EntityType.COW, at.getBottomCenter().add(0, 0, 2)), beside = mob(level, EntityType.COW, at.getBottomCenter().add(2, 0, 2.5)), far = mob(level, EntityType.COW, at.getBottomCenter().add(0, 0, -7));
 		ItemStack hammer = give(p, Arms.WAR_HAMMER, 1);
