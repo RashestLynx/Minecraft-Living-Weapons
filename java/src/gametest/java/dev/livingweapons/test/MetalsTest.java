@@ -106,7 +106,7 @@ public class MetalsTest {
 	public void theFurnaceMelts(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
-		check(Metals.ALLOYS.size() == 21, "21 mixes", Metals.ALLOYS.size());
+		check(Metals.ALLOYS.size() == 23, "23 mixes", Metals.ALLOYS.size());
 		for (Metals.Alloy a : Metals.ALLOYS) {
 			List<ItemStack> in = new ArrayList<>();
 			a.needs().forEach(n -> in.add(new ItemStack(n.any()[0], n.count())));

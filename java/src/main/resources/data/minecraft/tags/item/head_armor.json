@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "living_seasons:wicker_helmet",
+    "living_seasons:bronze_helmet",
+    "living_seasons:bismuth_bronze_helmet",
+    "living_seasons:black_bronze_helmet",
+    "living_seasons:steel_helmet",
+    "living_seasons:copper_chain_helmet",
+    "living_seasons:copper_scale_helmet",
+    "living_seasons:bronze_chain_helmet",
+    "living_seasons:bronze_scale_helmet",
+    "living_seasons:bismuth_bronze_chain_helmet",
+    "living_seasons:bismuth_bronze_scale_helmet",
+    "living_seasons:black_bronze_chain_helmet",
+    "living_seasons:black_bronze_scale_helmet",
+    "living_seasons:iron_chain_helmet",
+    "living_seasons:iron_scale_helmet",
+    "living_seasons:steel_chain_helmet",
+    "living_seasons:steel_scale_helmet",
+    "living_seasons:knight_helmet"
+  ]
+}

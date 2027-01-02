@@ -11,6 +11,23 @@
     "living_seasons:tactical_crossbow",
     "living_seasons:tranquilizer_gun",
     "living_seasons:riot_shield",
-    "living_seasons:grappling_hook"
+    "living_seasons:grappling_hook",
+    "living_seasons:copper_hammer",
+    "living_seasons:bronze_hammer",
+    "living_seasons:bismuth_bronze_hammer",
+    "living_seasons:black_bronze_hammer",
+    "living_seasons:iron_hammer",
+    "living_seasons:steel_hammer",
+    "living_seasons:flint_spear",
+    "living_seasons:bismuth_bronze_spear",
+    "living_seasons:black_bronze_spear",
+    "living_seasons:wooden_club",
+    "living_seasons:tusk_club",
+    "living_seasons:longbow",
+    "living_seasons:recurve_bow",
+    "living_seasons:sling",
+    "living_seasons:wooden_shield",
+    "living_seasons:banded_shield",
+    "living_seasons:scout_drone"
   ]
 }

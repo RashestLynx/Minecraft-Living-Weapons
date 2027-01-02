@@ -5,7 +5,9 @@ import com.mojang.math.Axis;
 import dev.livingweapons.LivingWeapons;
 import dev.livingweapons.arms.Arms;
 import dev.livingweapons.arms.Bola;
+import dev.livingweapons.arms.Forged;
 import dev.livingweapons.arms.Grapple;
+import dev.livingweapons.arms.Hurled;
 import dev.livingweapons.arms.ThrownBomb;
 import dev.livingweapons.arms.ThrownKnife;
 import dev.livingweapons.arms.TurretEntity;
@@ -24,6 +26,7 @@ import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.ThrownItemRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -54,6 +57,10 @@ public class ArmsClient {
 		EntityRenderers.register(Arms.THROWN_BOLA, c -> new Flying<>(c, 1));
 		EntityRenderers.register(Arms.THROWN_DART, c -> new Flying<>(c, 0.5F));
 		EntityRenderers.register(Arms.THROWN_HOOK, c -> new Flying<>(c, 0.7F));
+		EntityRenderers.register(Forged.HURLED, c -> new Flying<>(c, 1));
+		EntityRenderers.register(Forged.CATAPULT_STONE, c -> new ThrownItemRenderer<>(c, 2.5F, false));
+		EntityRenderers.register(Forged.FLYING_DRONE, c -> new ThrownItemRenderer<>(c, 1.6F, false));
+		BlockRenderLayerMap.putBlock(Forged.CATAPULT, ChunkSectionLayer.CUTOUT);
 		BlockEntityRenderers.register(Arms.TURRET, TurretHead::new);
 		ParachuteClient.register();
 		// The green of the goggles
@@ -94,7 +101,7 @@ public class ArmsClient {
 		public void extractRenderState(T e, State s, float delta) {
 			super.extractRenderState(e, s, delta);
 			models.updateForNonLiving(s.item, e.getItem(), ItemDisplayContext.NONE, e);
-			s.points = !(e instanceof ThrownBomb || e instanceof Bola) || e.getItem().is(Arms.ROCKET);
+			s.points = !(e instanceof ThrownBomb || e instanceof Bola || e instanceof Hurled h && h.stone()) || e.getItem().is(Arms.ROCKET);
 			s.spin = e instanceof Bola ? s.ageInTicks * 40 : 0;
 			s.yaw = Mth.rotLerp(delta, e.yRotO, e.getYRot());
 			s.pitch = Mth.lerp(delta, e.xRotO, e.getXRot());

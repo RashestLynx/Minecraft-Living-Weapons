@@ -4,6 +4,19 @@
     "living_seasons:combat_knife",
     "living_seasons:machete",
     "living_seasons:katana",
-    "living_seasons:longsword"
+    "living_seasons:longsword",
+    "living_seasons:flint_knife",
+    "living_seasons:stone_knife",
+    "living_seasons:copper_knife",
+    "living_seasons:bronze_knife",
+    "living_seasons:bismuth_bronze_knife",
+    "living_seasons:black_bronze_knife",
+    "living_seasons:iron_knife",
+    "living_seasons:steel_knife",
+    "living_seasons:bronze_sword",
+    "living_seasons:bismuth_bronze_blade",
+    "living_seasons:black_bronze_blade",
+    "living_seasons:steel_blade",
+    "living_seasons:fang_dagger"
   ]
 }

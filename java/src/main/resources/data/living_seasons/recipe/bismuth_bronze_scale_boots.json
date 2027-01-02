@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XWX"
+  ],
+  "key": {
+    "X": "living_seasons:bismuth_bronze_ingot",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bismuth_bronze_scale_boots"
+  }
+}

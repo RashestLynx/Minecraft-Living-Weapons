@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "living_seasons:copper_chain"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "living_seasons:copper_chain"
+      }
+    ]
+  }
+}

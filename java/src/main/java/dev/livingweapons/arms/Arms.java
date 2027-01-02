@@ -136,7 +136,7 @@ public final class Arms {
 		return ResourceKey.create(Registries.ENTITY_TYPE, LivingWeapons.id(name));
 	}
 
-	private static <T extends Entity> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory, float w, float h, int range, int every) {
+	static <T extends Entity> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory, float w, float h, int range, int every) {
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, LivingWeapons.id(name), EntityType.Builder.of(factory, MobCategory.MISC).noLootTable().sized(w, h).clientTrackingRange(range).updateInterval(every).build(key(name)));
 	}
 
@@ -207,6 +207,7 @@ public final class Arms {
 			.icon(() -> new ItemStack(KATANA)).displayItems((params, out) -> ITEMS.values().forEach(out::accept)).build());
 		// Named here so that it is there before the game closes its lists.
 		if (!Bola.TANGLED.isBound() || Grapple.PULL == null) throw new IllegalStateException("arms");
+		Forged.init();
 		RemoteBomb.init();
 		Down.init();
 		Parachute.init();

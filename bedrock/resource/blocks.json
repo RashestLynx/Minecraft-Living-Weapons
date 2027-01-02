@@ -294,5 +294,14 @@
   },
   "ls:machine_gun_turret": {
     "sound": "iron"
+  },
+  "ls:catapult": {
+    "sound": "wood"
+  },
+  "ls:black_bronze_block": {
+    "sound": "metal"
+  },
+  "ls:bismuth_bronze_block": {
+    "sound": "metal"
   }
 }

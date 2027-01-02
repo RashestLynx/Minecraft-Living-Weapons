@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "living_seasons:wicker_chestplate",
+    "living_seasons:bronze_chestplate",
+    "living_seasons:bismuth_bronze_chestplate",
+    "living_seasons:black_bronze_chestplate",
+    "living_seasons:steel_chestplate",
+    "living_seasons:copper_chain_chestplate",
+    "living_seasons:copper_scale_chestplate",
+    "living_seasons:bronze_chain_chestplate",
+    "living_seasons:bronze_scale_chestplate",
+    "living_seasons:bismuth_bronze_chain_chestplate",
+    "living_seasons:bismuth_bronze_scale_chestplate",
+    "living_seasons:black_bronze_chain_chestplate",
+    "living_seasons:black_bronze_scale_chestplate",
+    "living_seasons:iron_chain_chestplate",
+    "living_seasons:iron_scale_chestplate",
+    "living_seasons:steel_chain_chestplate",
+    "living_seasons:steel_scale_chestplate",
+    "living_seasons:knight_chestplate"
+  ]
+}

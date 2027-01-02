@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:hurled_spear",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/forged/flint_spear",
+        "bismuth_bronze_spear": "textures/entity/forged/bismuth_bronze_spear",
+        "black_bronze_spear": "textures/entity/forged/black_bronze_spear"
+      },
+      "geometry": {
+        "default": "geometry.ls.hurled_spear"
+      },
+      "animations": {
+        "move": "animation.ls.hurled_spear"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_hurled_spear"
+      ]
+    }
+  }
+}

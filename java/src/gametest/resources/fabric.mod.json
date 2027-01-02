@@ -12,7 +12,8 @@
       "dev.livingweapons.test.GunsTest",
       "dev.livingweapons.test.ChemistryTest",
       "dev.livingweapons.test.ArmsTest",
-      "dev.livingweapons.test.GearTest"
+      "dev.livingweapons.test.GearTest",
+      "dev.livingweapons.test.ForgedTest"
     ]
   },
   "depends": { "living_weapons": "*" }

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bismuth_bronze_scale_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:bismuth_bronze_ingot"
+      }
+    ],
+    "pattern": [
+      "XXX",
+      "XWX"
+    ],
+    "key": {
+      "X": {
+        "item": "ls:bismuth_bronze_ingot"
+      },
+      "W": {
+        "tag": "minecraft:wool"
+      }
+    },
+    "result": {
+      "item": "ls:bismuth_bronze_scale_helmet",
+      "count": 1
+    }
+  }
+}

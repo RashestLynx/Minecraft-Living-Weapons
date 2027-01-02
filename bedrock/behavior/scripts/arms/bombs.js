@@ -16,7 +16,7 @@ export const keep = (e) => (stays.add(e.id), e);
 let clouds = [];
 
 export const isThrown = (id) => ROLLS.has(id) || FLIES.has(id);
-export const isOurs = (e) => /^ls:(thrown_|shot_grenade|stuck_bomb|missile|bag_|stuck_hook|parachute|\w+_turret_head)/.test(e.typeId);
+export const isOurs = (e) => /^ls:(thrown_|shot_grenade|stuck_bomb|missile|bag_|stuck_hook|parachute|catapult_stone|flying_drone|\w+_turret_head)/.test(e.typeId);
 export const mayHurt = (p, e) => e.typeId !== "minecraft:player" || world.gameRules.pvp;
 
 /** What was in the air when the world was closed has forgotten what it was up to. */

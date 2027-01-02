@@ -1,10 +1,10 @@
 # Living Weapons
 
-30 guns with 11 attachments, 19 hand weapons and launchers, bombs, traps, turrets, armor against bullets, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, 16 new ores, 21 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
+30 guns with 11 attachments, 19 hand weapons and launchers, bombs, traps, turrets, armor against bullets, 5 kinds of nukes and a nuclear missile, backpacks, 12 spears, old weapons and armor from flint to steel, 16 new ores, 23 alloys, a laboratory that makes all 118 elements, and more. For Minecraft Java and
 Bedrock. It works by itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and
 [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod).
 
-**[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Weapons](#weapons) · [Bombs and traps](#bombs-and-traps) · [Turrets and gear](#turrets-and-gear) · [Bags](#bags) · [Spears](#spears) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
+**[Download](#download)** · [Install](#install) · [Controls](#controls) · [Guns](#guns) · [Weapons](#weapons) · [Bombs and traps](#bombs-and-traps) · [Turrets and gear](#turrets-and-gear) · [Bags](#bags) · [Spears](#spears) · [Old weapons and armor](#old-weapons-and-armor) · [Metals](#metals) · [Laboratory](#laboratory) · [Nukes](#nukes) · [Settings](#settings)
 
 ![The 30 guns](docs/guns.png)
 
@@ -43,6 +43,9 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Flashlight on and off** | Right mouse button | The same |
 | **Throw, launch, press the Detonator** | Right mouse button | The same |
 | **Flamethrower, Compound Bow** | Hold the right mouse button | The same |
+| **Throw a spear, use the Sling** | Hold the right mouse button, then let go. Only the flint, bismuth bronze and black bronze spear are thrown | The same |
+| **Catapult** | Right-click it with what it should throw | The same |
+| **Wooden and Banded Shield** | Hold the right mouse button | Hold the right mouse button, or sneak |
 | **Tactical Crossbow** | Hold the right mouse button to load it, press it again to shoot | The same |
 | **Riot Shield** | Hold the right mouse button | Hold Left Shift (sneak) |
 | **Parachute** | Jump while you fall. Sneak to let go | The same |
@@ -251,6 +254,39 @@ their own ingot repairs them.
 
 Silver and platinum take enchantments best.
 
+## Old weapons and armor
+
+![Old weapons and armor](docs/forged.png)
+
+From flint to steel, all made at a crafting table. They come from the Stone Age Mod. On Java the recipe book shows how, on Bedrock the **Gun Handbook**
+does, too.
+
+| Weapon | Out of | What it does |
+|---|---|---|
+| Knives | Flint, stone, copper, bronze, bismuth bronze, black bronze, iron, steel | Quick and light |
+| Swords and blades | Bronze, bismuth bronze, black bronze, steel | Like a sword |
+| Axes | Flint, bronze, bismuth bronze, black bronze, steel | Hit hard and fell trees |
+| Hammers | Copper, bronze, bismuth bronze, black bronze, iron, steel | Slow, and hit hard |
+| Throwing spears | Flint, bismuth bronze, black bronze | Stab, or throw them and pick them up again |
+| Wooden Club, Fang Dagger, Tusk Club | Planks, bone, a bone block | The dagger is the quickest of all, the Tusk Club slow and very hard |
+| Longbow, Recurve Bow | Planks, string, leather, bone | Shoot a fifth and two fifths faster than a bow |
+| Arrows | Copper, bronze, bismuth bronze, black bronze, iron, steel | Hit harder than flint ones. Every bow and the Tactical Crossbow take them |
+| Sling | Leather and string | Throws Loose Stones. Swing it longer and they fly harder |
+| Wooden Shield, Banded Shield | Planks, iron | Stop what comes from the front |
+| Catapult | Planks, logs, iron, string | Throws cobblestone, TNT or a fire charge. Look up to throw further |
+| Scout Drone | Plastic, aluminum, a battery, silicon | Flies up and tells which enemies are within 64 blocks. Needs open sky |
+
+| Armor | All four together | |
+|---|---|---|
+| Wicker | 6 | Sticks and string |
+| Bronze, Bismuth Bronze, Black Bronze | 13, 13, 14 | |
+| Steel | 19 | |
+| Chain: copper, the bronzes and iron, steel | 8, 9, 12 | Takes less metal, and leather |
+| Scale: copper, the bronzes and iron, steel | 12, 15, 19 | Ingots and wool |
+| Knight | 18 | Iron, gold and leather |
+
+The game's own iron armor has 15, diamond 20.
+
 ## Metals
 
 16 new ores lie in the ground, in stone and in deepslate: aluminum, tin, zinc, lead, silver, nickel, manganese, magnesium, lithium,
@@ -259,7 +295,7 @@ They are only in land nobody has explored yet.
 
 - Raw ore of the softer metals melts in any furnace. The **Arc Furnace** melts all of them, and rarer metals turn up now and then in what
   it melts: gallium in aluminum, palladium in nickel and platinum, and so on.
-- It also mixes **21 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
+- It also mixes **23 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
 - The **Gunsmith Table** makes [guns](#guns) from them.
 - The **flashlight** lights what you point it at. Use it to turn it on and off.
 - The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
@@ -332,6 +368,7 @@ Both can be in one world. Nukes then leave its burned ground, which heals with t
 - Take an Arc Furnace or a machine down by hitting it three times. What is inside drops.
 - Hoppers do not work with them.
 - The things that are new since 1.2.0 were tested on Mojang's Bedrock server, which shows no picture. How they look has only been checked on Java so far.
+- The new weapons and armor of 1.4.0 have only been tried in a pretend world so far, not in the game itself.
 - The Riot Shield works while you sneak. The Ammo Box opens a menu: put everything in, or take one kind out.
 - The Battle Axe and the Halberd do not break shields, the Compound Bow takes no enchantments, and the Katana looks as long as any sword.
 

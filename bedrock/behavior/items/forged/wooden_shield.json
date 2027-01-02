@@ -1,0 +1,57 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:wooden_shield",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_wooden_shield",
+      "minecraft:display_name": {
+        "value": "item.ls:wooden_shield"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 130,
+        "damage_chance": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:oak_planks",
+              "minecraft:spruce_planks",
+              "minecraft:birch_planks",
+              "minecraft:jungle_planks",
+              "minecraft:acacia_planks",
+              "minecraft:dark_oak_planks",
+              "minecraft:mangrove_planks",
+              "minecraft:cherry_planks",
+              "minecraft:pale_oak_planks",
+              "minecraft:bamboo_planks",
+              "minecraft:crimson_planks",
+              "minecraft:warped_planks"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 0.3
+      },
+      "minecraft:use_animation": "block",
+      "minecraft:allow_off_hand": true,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_tool"
+        ]
+      }
+    }
+  }
+}

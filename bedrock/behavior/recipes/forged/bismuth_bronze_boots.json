@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bismuth_bronze_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:bismuth_bronze_ingot"
+      }
+    ],
+    "pattern": [
+      "X X",
+      "X X"
+    ],
+    "key": {
+      "X": {
+        "item": "ls:bismuth_bronze_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:bismuth_bronze_boots",
+      "count": 1
+    }
+  }
+}

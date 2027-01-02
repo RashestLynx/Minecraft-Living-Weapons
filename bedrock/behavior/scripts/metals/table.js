@@ -1,5 +1,7 @@
 /** The mixes of the arc furnace: what comes out, how many, what goes in, whether it takes the hot fire. The bigger ones come first. */
 export const ALLOYS = [
+  ["ls:black_bronze_ingot", 8, [["minecraft:copper_ingot", 6], ["ls:silver_ingot", 1], ["minecraft:gold_ingot", 1]], false],
+  ["ls:bismuth_bronze_ingot", 5, [["minecraft:copper_ingot", 3], ["ls:zinc_ingot", 1], ["ls:bismuth_ingot", 1]], false],
   ["ls:titanium_alloy_ingot", 5, [["ls:titanium_ingot", 3], ["ls:aluminum_ingot", 1], ["ls:vanadium_ingot", 1]], false],
   ["ls:chromoly_steel_ingot", 5, [["ls:steel_ingot", 3], ["ls:chromium_ingot", 1], ["ls:molybdenum_ingot", 1]], true],
   ["ls:stainless_steel_ingot", 4, [["ls:steel_ingot", 2], ["ls:chromium_ingot", 1], ["ls:nickel_ingot", 1]], false],
@@ -139,6 +141,18 @@ export const MIX_PAGES = [
   "textures/items/metals/alnico_ingot",
   "1 aluminum, 1 nickel, 1 cobalt",
   3
+ ],
+ [
+  "Bismuth Bronze",
+  "textures/items/metals/bismuth_bronze_ingot",
+  "3 copper, 1 zinc, 1 bismuth",
+  5
+ ],
+ [
+  "Black Bronze",
+  "textures/items/metals/black_bronze_ingot",
+  "6 copper, 1 silver, 1 gold",
+  8
  ],
  [
   "Brass",

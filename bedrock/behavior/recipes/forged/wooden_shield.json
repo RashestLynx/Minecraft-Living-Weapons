@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:wooden_shield"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "pattern": [
+      "P/P",
+      "PPP",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:wooden_shield",
+      "count": 1
+    }
+  }
+}

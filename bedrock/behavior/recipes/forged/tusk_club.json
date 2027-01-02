@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:tusk_club"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bone_block"
+      }
+    ],
+    "pattern": [
+      "B",
+      "S",
+      "/"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bone_block"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:tusk_club",
+      "count": 1
+    }
+  }
+}

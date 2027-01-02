@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bismuth_bronze_arrow"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:bismuth_bronze_ingot"
+      }
+    ],
+    "pattern": [
+      "X",
+      "/",
+      "F"
+    ],
+    "key": {
+      "X": {
+        "item": "ls:bismuth_bronze_ingot"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      },
+      "F": {
+        "item": "minecraft:feather"
+      }
+    },
+    "result": {
+      "item": "ls:bismuth_bronze_arrow",
+      "count": 4
+    }
+  }
+}

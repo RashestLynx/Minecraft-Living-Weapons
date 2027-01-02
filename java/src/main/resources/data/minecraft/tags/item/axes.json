@@ -3,6 +3,11 @@
   "values": [
     "living_seasons:battle_axe",
     "living_seasons:halberd",
-    "living_seasons:chainsaw"
+    "living_seasons:chainsaw",
+    "living_seasons:flint_axe",
+    "living_seasons:bronze_axe",
+    "living_seasons:bismuth_bronze_axe",
+    "living_seasons:black_bronze_axe",
+    "living_seasons:steel_axe"
   ]
 }

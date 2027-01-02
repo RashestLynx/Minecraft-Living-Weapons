@@ -1,5 +1,6 @@
 import { world, system, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { ARROWS } from "../forged/table.js";
 import { NAMES } from "../guns/table.js";
 import { AMMO, BOX, content, draw, free, giveOut, hand, owns, say, write } from "./hands.js";
 
@@ -20,10 +21,18 @@ export function bullet(e, damage) {
   return damage * (1 - (q.getEquipment(EquipmentSlot.Chest)?.typeId === VEST ? 0.6 : 0) - (q.getEquipment(EquipmentSlot.Head)?.typeId === HELMET ? 0.2 : 0));
 }
 
+/** Shields of wood stop what the game's own shield stops. They can be raised with the use button, too. */
+const WOODEN = new Set(["ls:wooden_shield", "ls:banded_shield"]), raised = new Set();
+export function held(p, item) {
+  if (WOODEN.has(item?.typeId)) raised.add(p.id);
+}
+export const letGo = (p) => raised.delete(p?.id);
+
 /** The hand with the shield, if it is held up against what comes from there. */
 export function shield(e, from) {
-  if (e.typeId !== "minecraft:player" || !e.isSneaking || !from) return undefined;
-  const q = equips(e), slot = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand].find((s) => q?.getEquipment(s)?.typeId === SHIELD);
+  if (e.typeId !== "minecraft:player" || !from) return undefined;
+  const q = equips(e), up = (id) => (e.isSneaking && id === SHIELD) || (WOODEN.has(id) && (e.isSneaking || raised.has(e.id)));
+  const slot = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand].find((s) => up(q?.getEquipment(s)?.typeId));
   if (!slot) return undefined;
   const l = e.location, v = e.getViewDirection(), x = from.x - l.x, z = from.z - l.z, n = (Math.hypot(x, z) || 1) * (Math.hypot(v.x, v.z) || 1);
   return (x * v.x + z * v.z) / n > 0.3 ? slot : undefined;
@@ -31,7 +40,9 @@ export function shield(e, from) {
 
 function dent(p, slot, n) {
   const q = equips(p), s = q?.getEquipment(slot), d = s?.getComponent("minecraft:durability");
-  if (s?.typeId !== SHIELD) return;
+  if (s?.typeId !== SHIELD && !WOODEN.has(s?.typeId)) return;
+  // Like the game's own, a wooden one is not worn out by pinpricks.
+  if (WOODEN.has(s.typeId)) n = n < 3 ? 0 : 1 + Math.floor(n);
   p.dimension.playSound("item.shield.block", p.location);
   if (free(p)) return;
   if (d.damage + n >= d.maxDurability) {
@@ -102,7 +113,7 @@ export function tick() {
 
 // ------------------------------------------------------------------ the Ammo Box
 
-const HOLDS = 1728, NAME = { ...Object.fromEntries(Object.entries(NAMES).map(([k, v]) => ["ls:" + k.replace("ls:", ""), v])), "ls:rocket": "Rocket", "ls:hand_grenade": "Hand Grenade", "ls:tranquilizer_dart": "Tranquilizer Dart", "minecraft:arrow": "Arrow", "ls:battery": "Battery" };
+const HOLDS = 1728, NAME = { ...Object.fromEntries(Object.entries(NAMES).map(([k, v]) => ["ls:" + k.replace("ls:", ""), v])), "ls:rocket": "Rocket", "ls:hand_grenade": "Hand Grenade", "ls:tranquilizer_dart": "Tranquilizer Dart", "minecraft:arrow": "Arrow", "ls:battery": "Battery", "ls:loose_stone": "Loose Stone", ...Object.fromEntries(ARROWS.map((id) => [id, id.slice(3).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())])) };
 export const nameOf = (id) => NAME[id] ?? id;
 const all = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 

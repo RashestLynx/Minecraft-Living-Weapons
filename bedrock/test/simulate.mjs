@@ -10,7 +10,7 @@ const dir = mkdtempSync(join(tmpdir(), "lw-"));
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
 cpSync(join(pack, "scripts"), join(dir, "scripts"), { recursive: true });
 writeFileSync(join(dir, "package.json"), '{"type":"module"}');
-for (const [name, what] of [["server", "world, system, ItemStack, BlockTypes, BlockVolume, MolangVariableMap, EquipmentSlot, EntityDamageCause, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, Player, StructureSaveMode, InputPermissionCategory"], ["server-ui", "ActionFormData"]]) {
+for (const [name, what] of [["server", "world, system, ItemStack, BlockTypes, BlockVolume, MolangVariableMap, EquipmentSlot, EntityDamageCause, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, Player, StructureSaveMode, InputPermissionCategory, EnchantmentTypes"], ["server-ui", "ActionFormData"]]) {
   const d = join(dir, "node_modules/@minecraft", name);
   mkdirSync(d, { recursive: true });
   writeFileSync(join(d, "package.json"), '{"type":"module","exports":"./index.js"}');
@@ -32,6 +32,7 @@ class ItemStack {
   setLore(l) { this.lore = [...l]; }
   getDynamicProperty(k) { return this.props[k]; }
   setDynamicProperty(k, v) { this.props[k] = v; }
+  getDynamicPropertyIds() { return Object.keys(this.props).filter((k) => this.props[k] !== undefined); }
   hasTag(t) { return this.tags?.includes(t) ?? false; }
   getComponent(n) { return n === "minecraft:durability" && durable[this.typeId] ? (this.wear ??= { damage: 0, maxDurability: durable[this.typeId] }) : undefined; }
   clone() { const s = new ItemStack(this.typeId, this.amount); return Object.assign(s, { wear: this.wear && { ...this.wear }, nameTag: this.nameTag, lore: [...this.lore], props: { ...this.props }, tags: this.tags }); }
@@ -52,6 +53,7 @@ class Block {
   get typeId() { return this.permutation.type.id; }
   get isAir() { return this.typeId === "minecraft:air"; }
   get isLiquid() { return this.typeId === "minecraft:water"; }
+  offset(d) { return new Block({ x: this.x + d.x, y: this.y + d.y, z: this.z + d.z }); }
   below() { return new Block({ ...this.location, y: this.y - 1 }); }
   get isSolid() { return !this.isAir && !this.isLiquid; }
   above() { return new Block({ ...this.location, y: this.y + 1 }); }
@@ -74,7 +76,7 @@ class Entity {
     Object.assign(this, { typeId, location: { ...location }, id: String(++serial), dimension: dim, isValid: true, props: {}, health: 1000 });
     if (c?.["minecraft:inventory"]) this.box = new Box(c["minecraft:inventory"].inventory_size);
   }
-  getComponent(n) { return n === "minecraft:inventory" && this.box ? { container: this.box } : n === "minecraft:projectile" && (this.typeId === "minecraft:arrow" || entities[this.typeId]?.[n]) ? (this.fly ??= { shoot: (v) => (this.speed = v) }) : n === "minecraft:health" && !this.typeId.endsWith("item") ? { currentValue: this.health } : undefined; }
+  getComponent(n) { return n === "minecraft:inventory" && this.box ? { container: this.box } : n === "minecraft:projectile" && (this.typeId === "minecraft:arrow" || this.typeId === "minecraft:snowball" || entities[this.typeId]?.[n]) ? (this.fly ??= { shoot: (v) => (this.speed = v) }) : n === "minecraft:health" && !this.typeId.endsWith("item") ? { currentValue: this.health } : undefined; }
   getDynamicProperty(k) { return this.props[k]; }
   setDynamicProperty(k, v) { this.props[k] = v; }
   getHeadLocation() { return this.location; }
@@ -85,15 +87,17 @@ class Entity {
   addEffect(n) { (this.effects ??= {})[n] = true; }
   applyImpulse(v) { this.speed = v; }
   teleport(l) { this.location = { ...l }; }
-  setProperty() {}
+  setProperty(k, v) { (this.states ??= {})[k] = v; }
+  getVelocity() { return this.speed ?? { x: 0, y: 0, z: 0 }; }
   remove() { this.isValid = false; live = live.filter((e) => e !== this); }
 }
 const dim = {
   id: "minecraft:overworld", heightRange: { min: -64, max: 320 }, getBlock: (p) => new Block(p), playSound() {}, spawnParticle() {},
   spawnEntity: (t, l) => { const e = new Entity(t, l); live.push(e); return e; }, spawnItem: (s) => (dropped.push(s.clone()), { clearVelocity() {} }),
-  getEntities: ({ type, location: l, maxDistance: d = 1e9 }) => live.filter((e) => (!type || e.typeId === type) && (!l || Math.hypot(e.location.x - l.x, e.location.y - l.y, e.location.z - l.z) <= d)),
+  getEntities: ({ type, families, location: l, maxDistance: d = 1e9 }) => live.filter((e) => (!type || e.typeId === type) && (!families || families.every((f) => e.families?.includes(f))) && (!l || Math.hypot(e.location.x - l.x, e.location.y - l.y, e.location.z - l.z) <= d)),
   getBlockBelow: ({ x, y, z }) => { for (let k = Math.min(y, 80); k >= -64; k--) if (grid.has(key({ x, y: k, z }))) return new Block({ x, y: k, z }); },
   getBlockFromRay: () => undefined,
+  getTopmostBlock: ({ x, z }) => { for (let k = 80; k >= -64; k--) if (grid.has(key({ x, y: k, z }))) return new Block({ x, y: k, z }); },
   getEntitiesFromRay: () => live.filter((e) => e.typeId === "minecraft:pig").map((entity) => ({ entity, distance: 5 })),
   createExplosion: (at, power, how) => bangs.push({ at, power, ...how }), runCommand: (c) => { const [, x, y, z] = c.split(" ").map(Number); new Block({ x, y, z }).setType("minecraft:air"); }, getPlayers: () => [player],
   fillBlocks: (v, t) => { for (let y = v.from.y; y <= v.to.y; y++) new Block({ x: v.from.x, y, z: v.from.z }).setType(t); },
@@ -109,12 +113,12 @@ const saved = new Map(), structureManager = {
   get: (n) => saved.get(n), delete: (n) => saved.delete(n),
   place: (n, d, at) => saved.get(n).forEach((o) => { const e = dim.spawnEntity(o.typeId, { x: at.x + 0.5, y: at.y, z: at.z + 0.5 }); Object.assign(e, { props: { ...o.props }, nameTag: o.nameTag }); o.box?.forEach((s, i) => (e.box.s[i] = s?.clone())); }),
 };
-const world = { gameRules: { pvp: true }, structureManager, beforeEvents: signals(), afterEvents: signals(), getPlayers: () => [player], getAllPlayers: () => [player], getDimension: () => dim, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
+const world = { gameRules: { pvp: true }, structureManager, beforeEvents: signals(), afterEvents: signals(), getPlayers: () => [player], getAllPlayers: () => [player], getDimension: () => dim, getEntity: (id) => live.find((e) => e.id === id), getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
 const system = { currentTick: 0, beforeEvents: signals(), run: (f) => system.runTimeout(f, 1), runInterval: (f) => intervals.push(f), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]), sendScriptEvent: (id, text) => events.push([id, text]) };
 let answers = [];
 class ActionFormData { constructor() { this.b = []; } title() { return this; } body() { return this; } button(t) { this.b.push(t); return this; } async show() { const a = answers.shift(); return { selection: a === undefined ? undefined : typeof a === "number" ? a : this.b.findIndex((t) => t.includes(a)) }; } }
 const names = new Proxy({}, { get: (t, k) => k });
-globalThis.mc = { world, system, ItemStack, Player, ActionFormData, BlockTypes: { get: () => undefined }, BlockVolume: class { constructor(from, to) { Object.assign(this, { from, to }); } }, MolangVariableMap: class { setVector3() {} setFloat() {} }, EquipmentSlot: names, EntityDamageCause: names, CommandPermissionLevel: names, CustomCommandParamType: names, CustomCommandStatus: names, StructureSaveMode: names, InputPermissionCategory: names };
+globalThis.mc = { EnchantmentTypes: { get: (id) => ({ id }) }, world, system, ItemStack, Player, ActionFormData, BlockTypes: { get: () => undefined }, BlockVolume: class { constructor(from, to) { Object.assign(this, { from, to }); } }, MolangVariableMap: class { setVector3() {} setFloat() {} }, EquipmentSlot: names, EntityDamageCause: names, CommandPermissionLevel: names, CustomCommandParamType: names, CustomCommandStatus: names, StructureSaveMode: names, InputPermissionCategory: names };
 let failed = 0;
 console.warn = (m) => { failed++; console.log("WARN " + m); };
 const ok = (yes, claim, seen = "") => { if (!yes) failed++; console.log(`${yes ? "ok  " : "FAIL"} ${claim}  (${typeof seen === "string" ? seen : JSON.stringify(seen)})`); };
@@ -222,9 +226,41 @@ for (const [id, kind] of Object.entries(GUNS)) {
     const full = player.worn.Mainhand?.typeId, stored = saved.size; const sheep = pig(0.5, -2); go(10); use(); go(2); const inside = bag()?.box.all();
     ok(size === slots && gone && back && full === id + "_full" && stored === 1 && inside?.["minecraft:diamond"] === 7 && !inside["ls:book_bag"] && dropped[0]?.typeId === "ls:book_bag" && !player.worn.Mainhand && live.filter((e) => e.typeId.startsWith("ls:bag_")).length === 1 && sheep.isValid && !saved.size, `${id.slice(3)} holds ${slots} and keeps what is in it when taken along`, inside);
   }
-  const made = new Set(files("recipes").map((r) => (r["minecraft:recipe_shaped"] ?? r["minecraft:recipe_shapeless"])).filter(Boolean).flatMap((r) => [r.result].flat().map((x) => x.item))), mine = files("items/arms").map((o) => o["minecraft:item"].description.identifier).filter((id) => !id.endsWith("_full")).concat(files("blocks/arms").map((o) => o["minecraft:block"].description.identifier));
-  ok(mine.length >= 32 && mine.every((id) => made.has(id)), "all of them can be made", mine.filter((id) => !made.has(id)).join() || mine.length + "");
-  const needs = files("recipes/arms").flatMap((r) => { const s = r["minecraft:recipe_shaped"], l = r["minecraft:recipe_shapeless"]; return s ? Object.values(s.key) : l.ingredients; }).map((i) => i.item).filter((id) => id?.startsWith("ls:") && !items.has(id)); ok(!needs.length, "out of things that exist", needs);
+  const made = new Set(files("recipes").map((r) => (r["minecraft:recipe_shaped"] ?? r["minecraft:recipe_shapeless"])).filter(Boolean).flatMap((r) => [r.result].flat().map((x) => x.item))), mine = [...files("items/arms"), ...files("items/forged")].map((o) => o["minecraft:item"].description.identifier).filter((id) => !id.endsWith("_full")).concat([...files("blocks/arms"), ...files("blocks/forged")].map((o) => o["minecraft:block"].description.identifier));
+  ok(mine.length >= 147 && mine.every((id) => made.has(id)), "all of them can be made", mine.filter((id) => !made.has(id)).join() || mine.length + "");
+  const needs = [...files("recipes/arms"), ...files("recipes/forged")].flatMap((r) => { const s = r["minecraft:recipe_shaped"], l = r["minecraft:recipe_shapeless"]; return s ? Object.values(s.key) : l.ingredients; }).map((i) => i.item).filter((id) => id?.startsWith("ls:") && !items.has(id)); ok(!needs.length, "out of things that exist", needs);
+}
+
+// ---------------------------------------------------------------- the older weapons
+{
+  const reset = (id, n) => { go(60); clear(); for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) new Block({ x, y: -1, z }).setType("minecraft:stone"); player.location = { x: 0.5, y: 0, z: -2 }; if (id) player.worn.Mainhand = new ItemStack(id, n); };
+  const hold = (ticks) => { const e = { source: player, itemStack: player.worn.Mainhand }; world.afterEvents.itemStartUse.fire(e); go(ticks); world.afterEvents.itemReleaseUse.fire(e); world.afterEvents.itemStopUse.fire(e); }, all = (id) => live.filter((e) => e.typeId === id);
+  const hits = (e, at, entity) => (entity ? world.afterEvents.projectileHitEntity : world.afterEvents.projectileHitBlock).fire({ projectile: e, source: player, dimension: dim, location: at, getEntityHit: () => ({ entity }) }), pig = (x, z) => dim.spawnEntity("minecraft:pig", { x, y: 0, z });
+  for (const [id, kind, hurts] of [["ls:flint_spear", 0, 4.5], ["ls:bismuth_bronze_spear", 1, 6.5], ["ls:black_bronze_spear", 2, 6.8]]) {
+    reset(id); player.worn.Mainhand.nameTag = "Mine"; hold(4); const soon = all("ls:hurled_spear").length === 0 && !!player.worn.Mainhand; hold(15); const s = all("ls:hurled_spear")[0], p = pig(0.5, 3); hits(s, p.location, p); go(3);
+    ok(soon && s?.states["ls:kind"] === kind && Math.abs(1000 - p.health - hurts) < 1e-9 && !player.worn.Mainhand && !s.isValid && dropped[0]?.typeId === id && dropped[0].wear.damage === 2 && dropped[0].nameTag === "Mine", `${id.slice(3)} flies, hurts and falls down as itself`, 1000 - p.health);
+  }
+  reset("ls:flint_spear"); hold(12); const s = all("ls:hurled_spear")[0]; s.speed = undefined; s.location = { x: 0.5, y: 0, z: 9 }; hits(s, s.location); go(10); const lies = s.isValid; player.location = { x: 0.5, y: 0, z: 9 }; go(5); ok(lies && !s.isValid && player.worn.Mainhand?.typeId === "ls:flint_spear", "a spear in the ground waits until somebody comes for it");
+  reset("ls:sling"); hold(25); const no = /Needs/.test(player.bar) && !all("ls:sling_stone").length; player.box.addItem(new ItemStack("ls:loose_stone", 3)); hold(40); const st = all("ls:sling_stone")[0], p = pig(0.5, 3); hits(st, p.location, p); go(3);
+  ok(no && p.health === 995.5 && player.box.all()["ls:loose_stone"] === 2 && dropped[0]?.typeId === "ls:loose_stone" && player.worn.Mainhand.wear.damage === 1, "a sling throws one stone for 4.5", 1000 - p.health);
+  for (const [id, pull] of [["minecraft:bow", 0], ["ls:longbow", 0.2], ["ls:recurve_bow", 0.4]]) { reset(id); const a = dim.spawnEntity("minecraft:arrow", O); a.getComponent("minecraft:projectile").owner = player; a.speed = { x: 0, y: 0, z: 3 }; let push = 0; a.applyImpulse = (v) => (push = v.z); world.afterEvents.entitySpawn.fire({ entity: a }); ok(Math.abs(push - 3 * pull) < 1e-9, `${id} pushes its arrow on`, push); }
+  reset("ls:compound_bow"); player.box.addItem(new ItemStack("minecraft:arrow", 5)); player.box.addItem(new ItemStack("ls:steel_arrow", 1)); hold(25); hold(25); ok(all("ls:steel_arrow").length === 1 && all("minecraft:arrow").length === 1, "the compound bow shoots metal arrows first", player.box.all());
+  reset("ls:tactical_crossbow"); player.box.addItem(new ItemStack("ls:iron_arrow", 1)); hold(20); const full = player.worn.Mainhand.typeId; go(20); use(); go(2); ok(full === "ls:tactical_crossbow_full" && all("ls:iron_arrow").length === 1 && player.worn.Mainhand.typeId === "ls:tactical_crossbow" && !player.worn.Mainhand.getDynamicPropertyIds().length, "the crossbow shoots the arrow it was loaded with", live.map((e) => e.typeId));
+  reset("ls:ammo_box"); player.box.s[0] = player.worn.Mainhand.clone(); player.box.addItem(new ItemStack("ls:steel_arrow", 9)); player.box.addItem(new ItemStack("ls:loose_stone", 9)); answers = ["Put all"]; use(); await new Promise((r) => setTimeout(r, 20)); ok(!player.box.all()["ls:steel_arrow"] && !player.box.all()["ls:loose_stone"], "an ammo box takes arrows and stones", player.box.all());
+  for (const id of ["ls:wooden_shield", "ls:banded_shield"]) {
+    reset(id); const foe = pig(0.5, 3), blow = (damage) => { const e = { hurtEntity: player, damage, damageSource: { damagingEntity: foe }, cancel: false }; world.beforeEvents.entityHurt.fire(e); go(2); return e.cancel; };
+    const down = blow(5); world.afterEvents.itemStartUse.fire({ source: player, itemStack: player.worn.Mainhand }); const up = blow(5), worn = player.worn.Mainhand.wear.damage, weak = blow(1) && player.worn.Mainhand.wear.damage === worn; foe.location = { x: 0.5, y: 0, z: -9 }; const back = blow(5); world.afterEvents.itemStopUse.fire({ source: player }); foe.location = { x: 0.5, y: 0, z: 3 };
+    ok(!down && up && worn === 6 && weak && !back && !blow(5), `${id.slice(3)} stops what comes from the front while it is up`, worn);
+  }
+  const C = { x: 0, y: 0, z: 0 }, click = () => { components["ls:catapult"].onPlayerInteract({ player, block: new Block(C) }); go(2); }, turn = (w) => grid.set(key(C), new Perm("ls:catapult", { "ls:thrown": false, "minecraft:cardinal_direction": w }));
+  for (const [id, power] of [["minecraft:cobblestone", 2.2], ["minecraft:tnt", 4], ["minecraft:fire_charge", 1.5]]) {
+    reset(id, 5); turn("south"); click(); const stone = all("ls:catapult_stone")[0], left = player.worn.Mainhand.amount; go(6); click(); const waits = all("ls:catapult_stone").length === 1 && /wound/.test(player.bar); hits(stone, { x: 0, y: 0, z: 30 }); go(2); const thrown = new Block(C).permutation.getState("ls:thrown"); go(80);
+    ok(stone?.speed.z > 1 && left === 4 && waits && bangs.length === 1 && bangs[0].power === power && bangs[0].causesFire === (power === 1.5) && !stone.isValid && thrown && !new Block(C).permutation.getState("ls:thrown"), `a catapult throws ${id.slice(10)}, then winds up again`, bangs[0]);
+  }
+  reset("minecraft:dirt"); turn("east"); click(); ok(!all("ls:catapult_stone").length && /Use it with/.test(player.bar), "it throws no dirt"); player.worn.Mainhand = new ItemStack("minecraft:cobblestone"); go(6); click(); ok(all("ls:catapult_stone")[0]?.speed.x > 0.5, "one that looks east throws east", all("ls:catapult_stone")[0]?.speed);
+  reset("ls:scout_drone"); const foe = dim.spawnEntity("minecraft:zombie", { x: 0.5, y: 0, z: 8 }); foe.families = ["monster"]; pig(3, 3); player.chat = []; use(); const d = all("ls:flying_drone")[0], said = JSON.stringify(player.chat); go(60); const high = d.location.y; use(); const one = all("ls:flying_drone").length === 1; go(160);
+  ok(high > 9 && one && !d.isValid && said.includes("entity.zombie.name") && !said.includes("pig") && said.includes("10 blocks south"), "the drone flies up, tells of the zombie, and comes down", said);
+  reset("ls:scout_drone"); go(400); new Block({ x: 0, y: 5, z: -2 }).setType("minecraft:stone"); use(); ok(!all("ls:flying_drone").length && /open sky/.test(player.bar), "under a roof it stays in the hand");
 }
 console.log(failed ? `${failed} FAILED` : "all passed");
 process.exitCode = failed ? 1 : 0;

@@ -16,7 +16,7 @@ def packs():
         for n in ('lab/nukes.js', 'arms/gear.js', 'guns/main.js'):
             f = S + '/behavior_packs/lw_bp/scripts/' + n
             shutil.copy(B + '/test/server/ui.js', os.path.dirname(f)); t = open(f, encoding='utf-8').read(); assert t.count('"@minecraft/server-ui"') == 1; open(f, 'w', encoding='utf-8').write(t.replace('"@minecraft/server-ui"', '"./ui.js"'))
-        open(to + '/scripts/lists.js', 'w').write(f"export const ITEMS = {json.dumps(ids('items/arms'))}, BLOCKS = {json.dumps(ids('blocks/arms'))}, ENTITIES = {json.dumps(ids('entities/arms'))}, PARTS = {json.dumps(PARTS)};")
+        open(to + '/scripts/lists.js', 'w').write(f"export const ITEMS = {json.dumps(ids('items/arms') + ids('items/forged'))}, BLOCKS = {json.dumps(ids('blocks/arms') + ids('blocks/forged'))}, ENTITIES = {json.dumps(ids('entities/arms') + ids('entities/forged'))}, PARTS = {json.dumps(PARTS)};")
         json.dump({'format_version': 2, 'header': {'name': 'driver', 'description': 'test only', 'uuid': U + '1', 'version': [1, 0, 0], 'min_engine_version': [1, 26, 30]}, 'modules': [{'type': 'script', 'language': 'javascript', 'entry': 'scripts/driver.js', 'uuid': U + '2', 'version': [1, 0, 0]}], 'dependencies': [{'module_name': '@minecraft/server', 'version': 'beta'}, {'module_name': '@minecraft/server-gametest', 'version': 'beta'}]}, open(to + '/manifest.json', 'w'))
         l['behavior'].append({'pack_id': U + '1', 'version': [1, 0, 0]})
     os.makedirs(W, exist_ok=True)

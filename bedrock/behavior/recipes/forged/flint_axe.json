@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:flint_axe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:flint"
+      }
+    ],
+    "pattern": [
+      "XX",
+      "X/",
+      " /"
+    ],
+    "key": {
+      "X": {
+        "item": "minecraft:flint"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:flint_axe",
+      "count": 1
+    }
+  }
+}

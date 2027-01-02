@@ -55,7 +55,7 @@ public class Metals {
 	private static final List<String> ORE_NAMES = List.of("aluminum", "tin", "zinc", "lead", "silver", "nickel", "manganese", "magnesium", "lithium", "chromium", "titanium", "molybdenum", "tungsten", "platinum", "uranium", "rare_earth");
 	/** The rest of nature's metals. They come out of the ore of others. */
 	private static final List<String> SIDE_NAMES = List.of("sodium", "potassium", "rubidium", "cesium", "beryllium", "calcium", "strontium", "barium", "radium", "scandium", "vanadium", "cobalt", "zirconium", "niobium", "ruthenium", "rhodium", "palladium", "cadmium", "hafnium", "tantalum", "rhenium", "osmium", "iridium", "mercury", "gallium", "indium", "thallium", "bismuth", "antimony", "thorium", "lanthanum", "cerium", "praseodymium", "neodymium", "samarium", "europium", "gadolinium", "terbium", "dysprosium", "holmium", "erbium", "thulium", "ytterbium", "lutetium", "yttrium");
-	private static final List<String> ALLOY_NAMES = List.of("titanium_alloy", "chromoly_steel", "stainless_steel", "inconel", "alnico", "duralumin", "nichrome", "bronze", "cupronickel", "sterling_silver", "rose_gold", "pewter", "hard_lead", "tungsten_steel", "neodymium_magnet", "invar", "brass", "steel", "electrum", "solder", "tungsten_carbide");
+	private static final List<String> ALLOY_NAMES = List.of("titanium_alloy", "chromoly_steel", "stainless_steel", "inconel", "alnico", "duralumin", "nichrome", "bronze", "cupronickel", "sterling_silver", "rose_gold", "pewter", "hard_lead", "tungsten_steel", "neodymium_magnet", "invar", "brass", "steel", "electrum", "solder", "tungsten_carbide", "bismuth_bronze", "black_bronze");
 	private static final List<String> PARTS = List.of("gun_barrel", "long_barrel", "heavy_barrel", "receiver", "light_receiver", "bolt", "trigger_group", "spring", "grip", "stock", "magazine", "scope", "casing", "bullet_tip");
 	/** In the order of the creative tab. */
 	private static final List<Item> TAB = new ArrayList<>();
@@ -111,6 +111,8 @@ public class Metals {
 
 	/** The bigger ones come first. */
 	public static final List<Alloy> ALLOYS = List.of(
+		alloy("black_bronze", 8, false, new Need(6, Items.COPPER_INGOT), new Need(1, of("silver")), new Need(1, Items.GOLD_INGOT)),
+		alloy("bismuth_bronze", 5, false, new Need(3, Items.COPPER_INGOT), new Need(1, of("zinc")), new Need(1, of("bismuth"))),
 		alloy("titanium_alloy", 5, false, new Need(3, of("titanium")), new Need(1, of("aluminum")), new Need(1, of("vanadium"))),
 		alloy("chromoly_steel", 5, true, new Need(3, of("steel")), new Need(1, of("chromium")), new Need(1, of("molybdenum"))),
 		alloy("stainless_steel", 4, false, new Need(2, of("steel")), new Need(1, of("chromium")), new Need(1, of("nickel"))),

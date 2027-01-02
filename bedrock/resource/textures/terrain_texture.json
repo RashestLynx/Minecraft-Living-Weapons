@@ -387,6 +387,24 @@
     },
     "ls_x_olive": {
       "textures": "textures/blocks/arms/x_olive"
+    },
+    "ls_ca_beam": {
+      "textures": "textures/blocks/forged/ca_beam"
+    },
+    "ls_ca_planks": {
+      "textures": "textures/blocks/forged/ca_planks"
+    },
+    "ls_ca_iron": {
+      "textures": "textures/blocks/forged/ca_iron"
+    },
+    "ls_ca_rope": {
+      "textures": "textures/blocks/forged/ca_rope"
+    },
+    "ls_black_bronze_block": {
+      "textures": "textures/blocks/metals/black_bronze_block"
+    },
+    "ls_bismuth_bronze_block": {
+      "textures": "textures/blocks/metals/bismuth_bronze_block"
     }
   }
 }

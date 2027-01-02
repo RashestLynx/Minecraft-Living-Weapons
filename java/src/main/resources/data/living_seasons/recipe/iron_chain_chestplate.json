@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "LXL",
+    "XXX"
+  ],
+  "key": {
+    "X": "minecraft:iron_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:iron_chain_chestplate"
+  }
+}

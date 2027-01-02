@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ls_hurled_spear": {
+      "arrays": {
+        "textures": {
+          "Array.looks": [
+            "Texture.default",
+            "Texture.bismuth_bronze_spear",
+            "Texture.black_bronze_spear"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.looks[q.property('ls:kind')]"
+      ]
+    }
+  }
+}

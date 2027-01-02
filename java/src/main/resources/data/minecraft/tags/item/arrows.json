@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "living_seasons:copper_arrow",
+    "living_seasons:bronze_arrow",
+    "living_seasons:bismuth_bronze_arrow",
+    "living_seasons:black_bronze_arrow",
+    "living_seasons:iron_arrow",
+    "living_seasons:steel_arrow"
+  ]
+}

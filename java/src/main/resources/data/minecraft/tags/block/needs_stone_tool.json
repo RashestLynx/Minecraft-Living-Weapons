@@ -49,6 +49,8 @@
     "living_seasons:steel_block",
     "living_seasons:electrum_block",
     "living_seasons:solder_block",
-    "living_seasons:tungsten_carbide_block"
+    "living_seasons:tungsten_carbide_block",
+    "living_seasons:black_bronze_block",
+    "living_seasons:bismuth_bronze_block"
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "living_seasons:wicker_leggings",
+    "living_seasons:bronze_leggings",
+    "living_seasons:bismuth_bronze_leggings",
+    "living_seasons:black_bronze_leggings",
+    "living_seasons:steel_leggings",
+    "living_seasons:copper_chain_leggings",
+    "living_seasons:copper_scale_leggings",
+    "living_seasons:bronze_chain_leggings",
+    "living_seasons:bronze_scale_leggings",
+    "living_seasons:bismuth_bronze_chain_leggings",
+    "living_seasons:bismuth_bronze_scale_leggings",
+    "living_seasons:black_bronze_chain_leggings",
+    "living_seasons:black_bronze_scale_leggings",
+    "living_seasons:iron_chain_leggings",
+    "living_seasons:iron_scale_leggings",
+    "living_seasons:steel_chain_leggings",
+    "living_seasons:steel_scale_leggings",
+    "living_seasons:knight_leggings"
+  ]
+}

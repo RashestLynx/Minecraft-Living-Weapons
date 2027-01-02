@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "living_seasons:wicker_boots",
+    "living_seasons:bronze_boots",
+    "living_seasons:bismuth_bronze_boots",
+    "living_seasons:black_bronze_boots",
+    "living_seasons:steel_boots",
+    "living_seasons:copper_chain_boots",
+    "living_seasons:copper_scale_boots",
+    "living_seasons:bronze_chain_boots",
+    "living_seasons:bronze_scale_boots",
+    "living_seasons:bismuth_bronze_chain_boots",
+    "living_seasons:bismuth_bronze_scale_boots",
+    "living_seasons:black_bronze_chain_boots",
+    "living_seasons:black_bronze_scale_boots",
+    "living_seasons:iron_chain_boots",
+    "living_seasons:iron_scale_boots",
+    "living_seasons:steel_chain_boots",
+    "living_seasons:steel_scale_boots",
+    "living_seasons:knight_boots"
+  ]
+}

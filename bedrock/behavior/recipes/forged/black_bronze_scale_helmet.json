@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:black_bronze_scale_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:black_bronze_ingot"
+      }
+    ],
+    "pattern": [
+      "XXX",
+      "XWX"
+    ],
+    "key": {
+      "X": {
+        "item": "ls:black_bronze_ingot"
+      },
+      "W": {
+        "tag": "minecraft:wool"
+      }
+    },
+    "result": {
+      "item": "ls:black_bronze_scale_helmet",
+      "count": 1
+    }
+  }
+}

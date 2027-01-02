@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "living_seasons:black_bronze"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "living_seasons:black_bronze"
+      }
+    ]
+  }
+}

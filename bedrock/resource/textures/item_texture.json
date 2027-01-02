@@ -886,6 +886,372 @@
     },
     "ls_halberd": {
       "textures": "textures/items/arms/halberd"
+    },
+    "ls_flint_knife": {
+      "textures": "textures/items/forged/flint_knife"
+    },
+    "ls_stone_knife": {
+      "textures": "textures/items/forged/stone_knife"
+    },
+    "ls_copper_knife": {
+      "textures": "textures/items/forged/copper_knife"
+    },
+    "ls_bronze_knife": {
+      "textures": "textures/items/forged/bronze_knife"
+    },
+    "ls_bismuth_bronze_knife": {
+      "textures": "textures/items/forged/bismuth_bronze_knife"
+    },
+    "ls_black_bronze_knife": {
+      "textures": "textures/items/forged/black_bronze_knife"
+    },
+    "ls_iron_knife": {
+      "textures": "textures/items/forged/iron_knife"
+    },
+    "ls_steel_knife": {
+      "textures": "textures/items/forged/steel_knife"
+    },
+    "ls_bronze_sword": {
+      "textures": "textures/items/forged/bronze_sword"
+    },
+    "ls_bismuth_bronze_blade": {
+      "textures": "textures/items/forged/bismuth_bronze_blade"
+    },
+    "ls_black_bronze_blade": {
+      "textures": "textures/items/forged/black_bronze_blade"
+    },
+    "ls_steel_blade": {
+      "textures": "textures/items/forged/steel_blade"
+    },
+    "ls_flint_axe": {
+      "textures": "textures/items/forged/flint_axe"
+    },
+    "ls_bronze_axe": {
+      "textures": "textures/items/forged/bronze_axe"
+    },
+    "ls_bismuth_bronze_axe": {
+      "textures": "textures/items/forged/bismuth_bronze_axe"
+    },
+    "ls_black_bronze_axe": {
+      "textures": "textures/items/forged/black_bronze_axe"
+    },
+    "ls_steel_axe": {
+      "textures": "textures/items/forged/steel_axe"
+    },
+    "ls_copper_hammer": {
+      "textures": "textures/items/forged/copper_hammer"
+    },
+    "ls_bronze_hammer": {
+      "textures": "textures/items/forged/bronze_hammer"
+    },
+    "ls_bismuth_bronze_hammer": {
+      "textures": "textures/items/forged/bismuth_bronze_hammer"
+    },
+    "ls_black_bronze_hammer": {
+      "textures": "textures/items/forged/black_bronze_hammer"
+    },
+    "ls_iron_hammer": {
+      "textures": "textures/items/forged/iron_hammer"
+    },
+    "ls_steel_hammer": {
+      "textures": "textures/items/forged/steel_hammer"
+    },
+    "ls_flint_spear": {
+      "textures": "textures/items/forged/flint_spear"
+    },
+    "ls_bismuth_bronze_spear": {
+      "textures": "textures/items/forged/bismuth_bronze_spear"
+    },
+    "ls_black_bronze_spear": {
+      "textures": "textures/items/forged/black_bronze_spear"
+    },
+    "ls_wooden_club": {
+      "textures": "textures/items/forged/wooden_club"
+    },
+    "ls_fang_dagger": {
+      "textures": "textures/items/forged/fang_dagger"
+    },
+    "ls_tusk_club": {
+      "textures": "textures/items/forged/tusk_club"
+    },
+    "ls_copper_arrow": {
+      "textures": "textures/items/forged/copper_arrow"
+    },
+    "ls_bronze_arrow": {
+      "textures": "textures/items/forged/bronze_arrow"
+    },
+    "ls_bismuth_bronze_arrow": {
+      "textures": "textures/items/forged/bismuth_bronze_arrow"
+    },
+    "ls_black_bronze_arrow": {
+      "textures": "textures/items/forged/black_bronze_arrow"
+    },
+    "ls_iron_arrow": {
+      "textures": "textures/items/forged/iron_arrow"
+    },
+    "ls_steel_arrow": {
+      "textures": "textures/items/forged/steel_arrow"
+    },
+    "ls_longbow": {
+      "textures": "textures/items/forged/longbow"
+    },
+    "ls_longbow_pulling_0": {
+      "textures": "textures/items/forged/longbow_pulling_0"
+    },
+    "ls_longbow_pulling_1": {
+      "textures": "textures/items/forged/longbow_pulling_1"
+    },
+    "ls_longbow_pulling_2": {
+      "textures": "textures/items/forged/longbow_pulling_2"
+    },
+    "ls_recurve_bow": {
+      "textures": "textures/items/forged/recurve_bow"
+    },
+    "ls_recurve_bow_pulling_0": {
+      "textures": "textures/items/forged/recurve_bow_pulling_0"
+    },
+    "ls_recurve_bow_pulling_1": {
+      "textures": "textures/items/forged/recurve_bow_pulling_1"
+    },
+    "ls_recurve_bow_pulling_2": {
+      "textures": "textures/items/forged/recurve_bow_pulling_2"
+    },
+    "ls_sling": {
+      "textures": "textures/items/forged/sling"
+    },
+    "ls_loose_stone": {
+      "textures": "textures/items/forged/loose_stone"
+    },
+    "ls_scout_drone": {
+      "textures": "textures/items/forged/scout_drone"
+    },
+    "ls_wooden_shield": {
+      "textures": "textures/items/forged/wooden_shield"
+    },
+    "ls_banded_shield": {
+      "textures": "textures/items/forged/banded_shield"
+    },
+    "ls_wicker_helmet": {
+      "textures": "textures/items/forged/wicker_helmet"
+    },
+    "ls_wicker_chestplate": {
+      "textures": "textures/items/forged/wicker_chestplate"
+    },
+    "ls_wicker_leggings": {
+      "textures": "textures/items/forged/wicker_leggings"
+    },
+    "ls_wicker_boots": {
+      "textures": "textures/items/forged/wicker_boots"
+    },
+    "ls_bronze_helmet": {
+      "textures": "textures/items/forged/bronze_helmet"
+    },
+    "ls_bronze_chestplate": {
+      "textures": "textures/items/forged/bronze_chestplate"
+    },
+    "ls_bronze_leggings": {
+      "textures": "textures/items/forged/bronze_leggings"
+    },
+    "ls_bronze_boots": {
+      "textures": "textures/items/forged/bronze_boots"
+    },
+    "ls_bismuth_bronze_helmet": {
+      "textures": "textures/items/forged/bismuth_bronze_helmet"
+    },
+    "ls_bismuth_bronze_chestplate": {
+      "textures": "textures/items/forged/bismuth_bronze_chestplate"
+    },
+    "ls_bismuth_bronze_leggings": {
+      "textures": "textures/items/forged/bismuth_bronze_leggings"
+    },
+    "ls_bismuth_bronze_boots": {
+      "textures": "textures/items/forged/bismuth_bronze_boots"
+    },
+    "ls_black_bronze_helmet": {
+      "textures": "textures/items/forged/black_bronze_helmet"
+    },
+    "ls_black_bronze_chestplate": {
+      "textures": "textures/items/forged/black_bronze_chestplate"
+    },
+    "ls_black_bronze_leggings": {
+      "textures": "textures/items/forged/black_bronze_leggings"
+    },
+    "ls_black_bronze_boots": {
+      "textures": "textures/items/forged/black_bronze_boots"
+    },
+    "ls_steel_helmet": {
+      "textures": "textures/items/forged/steel_helmet"
+    },
+    "ls_steel_chestplate": {
+      "textures": "textures/items/forged/steel_chestplate"
+    },
+    "ls_steel_leggings": {
+      "textures": "textures/items/forged/steel_leggings"
+    },
+    "ls_steel_boots": {
+      "textures": "textures/items/forged/steel_boots"
+    },
+    "ls_copper_chain_helmet": {
+      "textures": "textures/items/forged/copper_chain_helmet"
+    },
+    "ls_copper_chain_chestplate": {
+      "textures": "textures/items/forged/copper_chain_chestplate"
+    },
+    "ls_copper_chain_leggings": {
+      "textures": "textures/items/forged/copper_chain_leggings"
+    },
+    "ls_copper_chain_boots": {
+      "textures": "textures/items/forged/copper_chain_boots"
+    },
+    "ls_copper_scale_helmet": {
+      "textures": "textures/items/forged/copper_scale_helmet"
+    },
+    "ls_copper_scale_chestplate": {
+      "textures": "textures/items/forged/copper_scale_chestplate"
+    },
+    "ls_copper_scale_leggings": {
+      "textures": "textures/items/forged/copper_scale_leggings"
+    },
+    "ls_copper_scale_boots": {
+      "textures": "textures/items/forged/copper_scale_boots"
+    },
+    "ls_bronze_chain_helmet": {
+      "textures": "textures/items/forged/bronze_chain_helmet"
+    },
+    "ls_bronze_chain_chestplate": {
+      "textures": "textures/items/forged/bronze_chain_chestplate"
+    },
+    "ls_bronze_chain_leggings": {
+      "textures": "textures/items/forged/bronze_chain_leggings"
+    },
+    "ls_bronze_chain_boots": {
+      "textures": "textures/items/forged/bronze_chain_boots"
+    },
+    "ls_bronze_scale_helmet": {
+      "textures": "textures/items/forged/bronze_scale_helmet"
+    },
+    "ls_bronze_scale_chestplate": {
+      "textures": "textures/items/forged/bronze_scale_chestplate"
+    },
+    "ls_bronze_scale_leggings": {
+      "textures": "textures/items/forged/bronze_scale_leggings"
+    },
+    "ls_bronze_scale_boots": {
+      "textures": "textures/items/forged/bronze_scale_boots"
+    },
+    "ls_bismuth_bronze_chain_helmet": {
+      "textures": "textures/items/forged/bismuth_bronze_chain_helmet"
+    },
+    "ls_bismuth_bronze_chain_chestplate": {
+      "textures": "textures/items/forged/bismuth_bronze_chain_chestplate"
+    },
+    "ls_bismuth_bronze_chain_leggings": {
+      "textures": "textures/items/forged/bismuth_bronze_chain_leggings"
+    },
+    "ls_bismuth_bronze_chain_boots": {
+      "textures": "textures/items/forged/bismuth_bronze_chain_boots"
+    },
+    "ls_bismuth_bronze_scale_helmet": {
+      "textures": "textures/items/forged/bismuth_bronze_scale_helmet"
+    },
+    "ls_bismuth_bronze_scale_chestplate": {
+      "textures": "textures/items/forged/bismuth_bronze_scale_chestplate"
+    },
+    "ls_bismuth_bronze_scale_leggings": {
+      "textures": "textures/items/forged/bismuth_bronze_scale_leggings"
+    },
+    "ls_bismuth_bronze_scale_boots": {
+      "textures": "textures/items/forged/bismuth_bronze_scale_boots"
+    },
+    "ls_black_bronze_chain_helmet": {
+      "textures": "textures/items/forged/black_bronze_chain_helmet"
+    },
+    "ls_black_bronze_chain_chestplate": {
+      "textures": "textures/items/forged/black_bronze_chain_chestplate"
+    },
+    "ls_black_bronze_chain_leggings": {
+      "textures": "textures/items/forged/black_bronze_chain_leggings"
+    },
+    "ls_black_bronze_chain_boots": {
+      "textures": "textures/items/forged/black_bronze_chain_boots"
+    },
+    "ls_black_bronze_scale_helmet": {
+      "textures": "textures/items/forged/black_bronze_scale_helmet"
+    },
+    "ls_black_bronze_scale_chestplate": {
+      "textures": "textures/items/forged/black_bronze_scale_chestplate"
+    },
+    "ls_black_bronze_scale_leggings": {
+      "textures": "textures/items/forged/black_bronze_scale_leggings"
+    },
+    "ls_black_bronze_scale_boots": {
+      "textures": "textures/items/forged/black_bronze_scale_boots"
+    },
+    "ls_iron_chain_helmet": {
+      "textures": "textures/items/forged/iron_chain_helmet"
+    },
+    "ls_iron_chain_chestplate": {
+      "textures": "textures/items/forged/iron_chain_chestplate"
+    },
+    "ls_iron_chain_leggings": {
+      "textures": "textures/items/forged/iron_chain_leggings"
+    },
+    "ls_iron_chain_boots": {
+      "textures": "textures/items/forged/iron_chain_boots"
+    },
+    "ls_iron_scale_helmet": {
+      "textures": "textures/items/forged/iron_scale_helmet"
+    },
+    "ls_iron_scale_chestplate": {
+      "textures": "textures/items/forged/iron_scale_chestplate"
+    },
+    "ls_iron_scale_leggings": {
+      "textures": "textures/items/forged/iron_scale_leggings"
+    },
+    "ls_iron_scale_boots": {
+      "textures": "textures/items/forged/iron_scale_boots"
+    },
+    "ls_steel_chain_helmet": {
+      "textures": "textures/items/forged/steel_chain_helmet"
+    },
+    "ls_steel_chain_chestplate": {
+      "textures": "textures/items/forged/steel_chain_chestplate"
+    },
+    "ls_steel_chain_leggings": {
+      "textures": "textures/items/forged/steel_chain_leggings"
+    },
+    "ls_steel_chain_boots": {
+      "textures": "textures/items/forged/steel_chain_boots"
+    },
+    "ls_steel_scale_helmet": {
+      "textures": "textures/items/forged/steel_scale_helmet"
+    },
+    "ls_steel_scale_chestplate": {
+      "textures": "textures/items/forged/steel_scale_chestplate"
+    },
+    "ls_steel_scale_leggings": {
+      "textures": "textures/items/forged/steel_scale_leggings"
+    },
+    "ls_steel_scale_boots": {
+      "textures": "textures/items/forged/steel_scale_boots"
+    },
+    "ls_knight_helmet": {
+      "textures": "textures/items/forged/knight_helmet"
+    },
+    "ls_knight_chestplate": {
+      "textures": "textures/items/forged/knight_chestplate"
+    },
+    "ls_knight_leggings": {
+      "textures": "textures/items/forged/knight_leggings"
+    },
+    "ls_knight_boots": {
+      "textures": "textures/items/forged/knight_boots"
+    },
+    "ls_black_bronze_ingot": {
+      "textures": "textures/items/metals/black_bronze_ingot"
+    },
+    "ls_bismuth_bronze_ingot": {
+      "textures": "textures/items/metals/bismuth_bronze_ingot"
     }
   }
 }

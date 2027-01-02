@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bismuth_bronze_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:bismuth_bronze_ingot"
+      }
+    ],
+    "pattern": [
+      "XXX",
+      "X X",
+      "X X"
+    ],
+    "key": {
+      "X": {
+        "item": "ls:bismuth_bronze_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:bismuth_bronze_leggings",
+      "count": 1
+    }
+  }
+}

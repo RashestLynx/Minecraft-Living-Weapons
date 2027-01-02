@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "living_seasons:compound_bow"
+    "living_seasons:compound_bow",
+    "living_seasons:longbow",
+    "living_seasons:recurve_bow"
   ]
 }

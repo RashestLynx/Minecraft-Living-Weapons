@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " LS",
+    "BHS",
+    " LS"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "S": "minecraft:string",
+    "B": "living_seasons:longbow",
+    "H": "minecraft:bone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:recurve_bow"
+  }
+}

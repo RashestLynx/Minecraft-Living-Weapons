@@ -94,6 +94,8 @@
     "living_seasons:pit_cover",
     "living_seasons:stakes",
     "living_seasons:sniper_turret",
-    "living_seasons:machine_gun_turret"
+    "living_seasons:machine_gun_turret",
+    "living_seasons:black_bronze_block",
+    "living_seasons:bismuth_bronze_block"
   ]
 }

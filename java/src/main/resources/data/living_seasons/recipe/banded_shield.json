@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "living_seasons:wooden_shield",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:leather"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:banded_shield"
+  }
+}

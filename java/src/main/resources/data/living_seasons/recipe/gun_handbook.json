@@ -59,7 +59,7 @@
           "Extended Magazine\nHalf as many shots again.\n\nTop: magazine, spring\nMiddle: magazine, spring",
           "Drum Magazine\nTwo and a half times the shots.\n\nTop: steel, magazine, steel\nMiddle: spring, magazine, spring\nBottom: steel, steel, steel",
           "Foregrip\nKicks a third less.\n\nTop: steel, leather\nMiddle: planks, -",
-          "Bipod\nCrouch: hardly any spread or kick.\n\nTop: steel, steel, steel\nMiddle: steel, -, steel\nBottom: steel, -, steel",
+          "Bipod\nCrouch: hardly any spread or kick.\n\nTop: -, steel, -\nMiddle: steel, -, steel\nBottom: steel, -, steel",
           "Laser Sight\nShoots straight from the hip.\n\nTop: steel, redstone, steel\nMiddle: glass pane, red dye, steel",
           "Rocket Launcher\n\nTop: heavy barrel, heavy barrel, receiver\nMiddle: -, trigger group, grip\n\nNeeds a Rocket.",
           "Grenade Launcher\n\nTop: long barrel, receiver, stock\nMiddle: -, trigger group, -\n\nShoots Hand Grenades.",

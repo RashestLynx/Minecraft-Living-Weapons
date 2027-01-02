@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X",
+    "/",
+    "F"
+  ],
+  "key": {
+    "X": "living_seasons:bismuth_bronze_ingot",
+    "/": "minecraft:stick",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "count": 4,
+    "id": "living_seasons:bismuth_bronze_arrow"
+  }
+}

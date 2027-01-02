@@ -11,7 +11,8 @@ import * as Turret from "./turret.js";
 import * as Tools from "./tools.js";
 import * as Down from "./down.js";
 import * as Gear from "./gear.js";
-import { add, free, hand, pay, say, take, wear } from "./hands.js";
+import * as Forged from "./forged.js";
+import { add, arrow, free, hand, pay, say, take, wear } from "./hands.js";
 
 /** Everything that is not a gun: what is swung, thrown, launched, laid or carried. */
 const ARMS = { "ls:rocket_launcher": true, "ls:grenade_launcher": true, "ls:flamethrower": true, "ls:chainsaw": true, "ls:tactical_crossbow_full": true, "ls:tranquilizer_gun": true, "ls:taser": false };
@@ -23,12 +24,14 @@ export function register(blocks) {
   Traps.register(blocks);
   Snares.register(blocks);
   Turret.register(blocks);
+  Forged.register(blocks);
 }
 
 export function start() {
   Bombs.start();
   Tools.start();
   Gear.start();
+  Forged.start();
   Down.start();
   Down.onFall((p) => {
     letGo(p);
@@ -40,6 +43,7 @@ export function used(p, item) {
   const id = item?.typeId, h = of(p), now = system.currentTick;
   if (Down.is(p) || Bags.used(p, item)) return;
   Tools.used(p, item);
+  Forged.used(p, item);
   if (Bombs.isThrown(id)) {
     if (Snares.busy(p)) return;
     if (now < (h.next[id] ?? 0)) return;
@@ -74,12 +78,16 @@ export function used(p, item) {
 export function held(p, item) {
   if (Down.is(p)) return;
   Tools.held(p, item);
+  Gear.held(p, item);
+  Forged.held(p, item);
   if (item?.typeId !== "ls:flamethrower" && item?.typeId !== "ls:compound_bow") return;
   Object.assign(of(p), { on: item.typeId, since: system.currentTick });
 }
 
 export function letGo(p) {
   Tools.letGo(p);
+  Gear.letGo(p);
+  Forged.letGo(p);
   const h = hands.get(p?.id);
   if (!h?.on) return;
   const id = h.on, long = system.currentTick - h.since;
@@ -91,8 +99,9 @@ export function letGo(p) {
 function shoot(p, ticks) {
   const t = ticks / 20, power = Math.min(1, (t * t + t * 2) / 3);
   if (power < 0.1) return;
-  if (!free(p) && !take(p, "minecraft:arrow", 1)) return say(p, "§cNeeds an Arrow");
-  const look = p.getViewDirection(), a = p.dimension.spawnEntity("minecraft:arrow", add(p.getHeadLocation(), look, 1)), fly = a.getComponent("minecraft:projectile");
+  const id = arrow(p);
+  if (!id || (!free(p) && !take(p, id))) return say(p, "§cNeeds an Arrow");
+  const look = p.getViewDirection(), a = p.dimension.spawnEntity(id, add(p.getHeadLocation(), look, 1)), fly = a.getComponent("minecraft:projectile");
   fly.owner = p;
   fly.shoot({ x: look.x * power * 4.5, y: look.y * power * 4.5, z: look.z * power * 4.5 });
   p.dimension.playSound("random.bow", p.location, { pitch: 1.3 });
@@ -145,6 +154,7 @@ export function tick() {
   Down.tick();
   Tools.tick();
   Gear.tick();
+  Forged.tick();
   Turret.tick();
   Missile.tick();
   Bags.tick();

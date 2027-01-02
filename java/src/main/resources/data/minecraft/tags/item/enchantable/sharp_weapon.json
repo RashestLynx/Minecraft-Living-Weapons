@@ -3,6 +3,17 @@
   "values": [
     "living_seasons:war_hammer",
     "living_seasons:flanged_mace",
-    "living_seasons:spiked_bat"
+    "living_seasons:spiked_bat",
+    "living_seasons:copper_hammer",
+    "living_seasons:bronze_hammer",
+    "living_seasons:bismuth_bronze_hammer",
+    "living_seasons:black_bronze_hammer",
+    "living_seasons:iron_hammer",
+    "living_seasons:steel_hammer",
+    "living_seasons:flint_spear",
+    "living_seasons:bismuth_bronze_spear",
+    "living_seasons:black_bronze_spear",
+    "living_seasons:wooden_club",
+    "living_seasons:tusk_club"
   ]
 }

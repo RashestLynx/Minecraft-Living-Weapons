@@ -3,6 +3,7 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { open } from "../metals/handbook.js";
 import { GUNS, PLACES, NAMES, CODE, HOW, CHAPTERS } from "./table.js";
 import { CHAPTERS as ARMS } from "../arms/table.js";
+import { CHAPTERS as OLD } from "../forged/table.js";
 import { draw as take, owns } from "../arms/hands.js";
 import { bullet } from "../arms/gear.js";
 
@@ -201,7 +202,7 @@ function reloaded(p, h) {
 
 /** Pressed: one shot, or the first of many. */
 export function used(p, item) {
-  if (item?.typeId === "ls:gun_handbook") return open(p, ["Gun Handbook", HOW, [...CHAPTERS, ...ARMS]]);
+  if (item?.typeId === "ls:gun_handbook") return open(p, ["Gun Handbook", HOW, [...CHAPTERS, ...ARMS, ...OLD]]);
   if (!kindOf(item)) return;
   const h = look(p), now = system.currentTick;
   if (!h || h.ready || now < h.next) return;

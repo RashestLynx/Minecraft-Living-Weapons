@@ -1,4 +1,5 @@
 import { EquipmentSlot, ItemStack } from "@minecraft/server";
+import { ARROWS } from "../forged/table.js";
 
 /** What somebody holds, uses up and wears out. */
 export const free = (p) => p.getGameMode() === "Creative";
@@ -19,7 +20,7 @@ export function pay(p, id, always = false) {
 }
 
 /** What can be shot, and fits into an Ammo Box. */
-export const BOX = "ls:ammo_box", AMMO = new Set(["ls:pistol_round", "ls:rifle_round", "ls:heavy_round", "ls:shotgun_shell", "ls:musket_ball", "ls:rocket", "ls:hand_grenade", "ls:tranquilizer_dart", "ls:battery", "minecraft:arrow"]);
+export const BOX = "ls:ammo_box", AMMO = new Set(["ls:pistol_round", "ls:rifle_round", "ls:heavy_round", "ls:shotgun_shell", "ls:musket_ball", "ls:rocket", "ls:hand_grenade", "ls:tranquilizer_dart", "ls:battery", "ls:loose_stone", "minecraft:arrow", ...ARROWS]);
 const IN = "ls:in", NAMED = (id) => id.replace(/^.*:/, "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
 /** How many of what are in a box. */
@@ -81,6 +82,9 @@ export function draw(p, id, most) {
 
 /** One of a thing, or false when there is none. */
 export const take = (p, id) => draw(p, id, 1) === 1;
+
+/** Which arrow somebody would shoot: one with a metal tip first. */
+export const arrow = (p) => [...ARROWS, "minecraft:arrow"].find((id) => owns(p, id)) ?? (free(p) ? "minecraft:arrow" : undefined);
 
 /** Into the pockets, and what does not fit falls down. */
 export function giveOut(p, id, n) {

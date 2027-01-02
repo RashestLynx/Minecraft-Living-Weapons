@@ -140,9 +140,11 @@ public class ArmsTest {
 		ServerLevel level = helper.getLevel();
 		Map<String, Integer> many = Map.ofEntries(Map.entry("throwing_knife", 4), Map.entry("rocket", 4), Map.entry("hand_grenade", 2), Map.entry("smoke_grenade", 2), Map.entry("flashbang", 2), Map.entry("land_mine", 2), Map.entry("dynamite", 2), Map.entry("barbed_wire", 4),
 			Map.entry("tranquilizer_dart", 4), Map.entry("bola", 2), Map.entry("claymore", 2), Map.entry("c4_door_charge", 2), Map.entry("pit_cover", 4), Map.entry("stakes", 2));
+		Map<String, Item> all = new HashMap<>(Arms.ITEMS);
+		all.putAll(Forged.ITEMS);
 		Set<String> made = new HashSet<>();
 		for (var h : level.recipeAccess().getRecipes()) {
-			if (!h.id().identifier().getNamespace().equals(LivingWeapons.ID) || !Arms.ITEMS.containsKey(h.id().identifier().getPath())) continue;
+			if (!h.id().identifier().getNamespace().equals(LivingWeapons.ID) || !all.containsKey(h.id().identifier().getPath())) continue;
 			String name = h.id().identifier().getPath();
 			CraftingInput input;
 			ItemStack out;
@@ -159,10 +161,10 @@ public class ArmsTest {
 				out = r.assemble(input, level.registryAccess());
 			}
 			long hits = level.recipeAccess().getRecipes().stream().filter(o -> o.value().getType() == h.value().getType() && ((CraftingRecipe) o.value()).matches(input, level)).count();
-			if (hits != 1 || out.getCount() != many.getOrDefault(name, 1) || out.getItem() != Arms.ITEMS.get(name)) c.check(false, name + " is made", hits + " " + out);
+			if (hits != 1 || out.getCount() != (name.endsWith("_arrow") || name.equals("loose_stone") ? 4 : many.getOrDefault(name, 1)) || out.getItem() != all.get(name)) c.check(false, name + " is made", hits + " " + out);
 			made.add(name);
 		}
-		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 57, "all 57 can be made, each in one way only", made.size());
+		c.check(made.equals(all.keySet()) && made.size() == 172, "all 172 can be made, each in one way only", made.size());
 		c.done(helper);
 	}
 

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:fang_dagger"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bone"
+      }
+    ],
+    "pattern": [
+      "B",
+      "S",
+      "/"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bone"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:fang_dagger",
+      "count": 1
+    }
+  }
+}
